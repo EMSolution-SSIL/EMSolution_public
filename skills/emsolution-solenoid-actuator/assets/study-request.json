@@ -1,0 +1,80 @@
+{
+  "kind": "solenoid-static-force-study-request",
+  "schema_version": 1,
+  "case_id": "solenoid-static-force",
+  "stage": "settings-preparation",
+  "docs": {
+    "version": "2026.09",
+    "language": "ja"
+  },
+  "product_build": null,
+  "purpose": "Plan force evaluation on a plunger held at one fixed position under DC excitation",
+  "geometry": {
+    "dimension": null,
+    "dimensions_m": null,
+    "stack_length_m": null,
+    "fixed_position_m": null,
+    "position_reference": null,
+    "position_positive_direction": null,
+    "airgap_m": null
+  },
+  "materials": {
+    "grade": null,
+    "bh_source": null,
+    "temperature_c": null,
+    "linear_mu": null,
+    "packing_factor": null,
+    "packing_direction": null
+  },
+  "excitation": {
+    "source_type": null,
+    "turn_count": null,
+    "current_dc_a": null,
+    "current_direction_reference": null,
+    "normalization_current_a": null,
+    "circuit_representation": null
+  },
+  "force_evaluation": {
+    "method": null,
+    "target_description": null,
+    "target_material_ids": null,
+    "force_regions": null,
+    "surface_material_ids": null,
+    "output_coordinate_reference": null,
+    "evaluation_axis_xyz": null,
+    "positive_force_reference": null,
+    "distribution_format": null,
+    "model_to_device_scaling": null,
+    "reference_force_n": null,
+    "acceptance_criteria": null
+  },
+  "mesh_and_boundary": {
+    "potential_formulation": null,
+    "air_layer_and_potential_assignment": null,
+    "outer_air_extent_m": null,
+    "far_boundary_condition": null,
+    "symmetry_planes": null,
+    "distance_judge_m": null
+  },
+  "bindings": {
+    "plunger_mat_ids": null,
+    "yoke_mat_ids": null,
+    "air_mat_ids": null,
+    "winding_mat_ids": null,
+    "inlet_smat_id": null,
+    "bh_curve_id": null,
+    "coord_id": null,
+    "coil_potential_id": null,
+    "series_id": null,
+    "power_supply_id": null,
+    "time_id": null
+  },
+  "model_input": null,
+  "mesh_files": [],
+  "execution": {
+    "status": "on-hold",
+    "reader_accepted": false,
+    "solver_executed": false
+  },
+  "note": "Planning data only, not EMSolution/pyemsol input. Null and empty lists mean unprovided/unresolved, not zero or absent. No moving-body simulation or force result is supplied."
+}

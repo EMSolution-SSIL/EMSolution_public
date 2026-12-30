@@ -8,6 +8,7 @@
 - 一般の解析はemsolution-analysis、保存結果の確認はemsolution-resultsを使う。
 - Dモデルを明示した作業ではemsolution-case-pmsm-dmodelを読む。一般的なPMSM依頼を勝手にDモデルへ置き換えない。
 - 変圧器・リアクトルの設定はemsolution-transformer-reactorを使う。最小のギャップ付き鉄心リアクトルは設定準備用で、完成した解析モデルではない。
+- ソレノイド・電磁アクチュエータの固定位置での力評価準備はemsolution-solenoid-actuatorを使う。静止位置のケースから運動応答まで検証済みと広げない。
 - 一度に全skill・全Docsを読まず、該当するreferencesから進む。
 - 公開仕様の取得にemsolution_docsを使う場合は、各skillのreferences/docs-mcp.md（生成元docs/using-docs-mcp.md）を必要時に読む。MCP未導入でも公開URLを参照できる。
 

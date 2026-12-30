@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "checked_on_utc": "2026-12-30",
+  "docs_version": "2026.09",
+  "language": "ja",
+  "scope": "Public Docs search and retrieval for a fixed-position force evaluation plan; no product execution or physical validation",
+  "versions_source": {
+    "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/versions.json",
+    "retrieved_at": "2026-12-30T13:59:00.170382+00:00",
+    "page_sha256": "4f01f54c1446f337075314cdfe27c82c7737923f0a2719dea504eb2a3acddfea",
+    "cache_status": "fresh-cache"
+  },
+  "searches": [
+    {
+      "query": "FORCE_NODAL",
+      "total_matches": 0,
+      "returned_doc_ids": [],
+      "warnings": [],
+      "index_source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/searchindex.js",
+        "retrieved_at": "2026-12-30T13:40:20.272119+00:00",
+        "page_sha256": "1479c3c9662292183eaf0d17ff679bb35a90e10b7ac86972a3f1a535dd83f7f6",
+        "cache_status": "fresh-cache"
+      }
+    },
+    {
+      "query": "force",
+      "total_matches": 13,
+      "returned_doc_ids": [
+        "handbook/inputControl/10_2_Output_Files",
+        "handbook/inputControl/10_3_Post_Files",
+        "handbook/inputControl/11_Print_Output",
+        "handbook/inputControl/16_2_2D_Element_Properties",
+        "handbook/inputControl/16_Material_Properties",
+        "handbook/inputControl/18_Time_Function"
+      ],
+      "warnings": [],
+      "index_source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/searchindex.js",
+        "retrieved_at": "2026-12-30T13:40:20.272119+00:00",
+        "page_sha256": "1479c3c9662292183eaf0d17ff679bb35a90e10b7ac86972a3f1a535dd83f7f6",
+        "cache_status": "fresh-cache"
+      }
+    },
+    {
+      "query": "COIL",
+      "total_matches": 32,
+      "returned_doc_ids": [
+        "handbook/inputControl/17_1_COIL",
+        "handbook/analysisTypes_and_moludes",
+        "handbook/error_messages",
+        "handbook/inputControl/10_1_Input_Files",
+        "handbook/inputControl/10_2_Output_Files",
+        "handbook/inputControl/10_3_Post_Files"
+      ],
+      "warnings": [],
+      "index_source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/searchindex.js",
+        "retrieved_at": "2026-12-30T13:40:20.272119+00:00",
+        "page_sha256": "1479c3c9662292183eaf0d17ff679bb35a90e10b7ac86972a3f1a535dd83f7f6",
+        "cache_status": "fresh-cache"
+      }
+    },
+    {
+      "query": "BH",
+      "total_matches": 19,
+      "returned_doc_ids": [
+        "handbook/inputControl/16_1_3D_Element_Properties",
+        "handbook/inputControl/16_2_2D_Element_Properties",
+        "handbook/inputControl/16_Material_Properties",
+        "handbook/inputControl/20_BH_Curve",
+        "sample_json/bh_curve_examples",
+        "handbook/analysisTypes_and_moludes"
+      ],
+      "warnings": [],
+      "index_source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/searchindex.js",
+        "retrieved_at": "2026-12-30T13:40:20.272119+00:00",
+        "page_sha256": "1479c3c9662292183eaf0d17ff679bb35a90e10b7ac86972a3f1a535dd83f7f6",
+        "cache_status": "fresh-cache"
+      }
+    },
+    {
+      "query": "BOUNDARY",
+      "total_matches": 8,
+      "returned_doc_ids": [
+        "handbook/inputControl/13_Boundary_Conditions",
+        "handbook/error_messages",
+        "handbook/inputControl/14_Periodic_Boundary_Conditions",
+        "handbook/mesh_files",
+        "handbook/output_files/1_output_mesh_files",
+        "handbook/output_files/output_files"
+      ],
+      "warnings": [],
+      "index_source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/searchindex.js",
+        "retrieved_at": "2026-12-30T13:40:20.272119+00:00",
+        "page_sha256": "1479c3c9662292183eaf0d17ff679bb35a90e10b7ac86972a3f1a535dd83f7f6",
+        "cache_status": "fresh-cache"
+      }
+    }
+  ],
+  "readings": [
+    {
+      "doc_id": "handbook/inputControl/11_Print_Output",
+      "scope": "complete-page",
+      "content_chars": 26031,
+      "content_sha256": "e5032bf686c1ba59cd41dd1dbef1b7a6ecc1379b02cd31bde85a9d67d138c707",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/11_Print_Output.html",
+        "retrieved_at": "2026-12-30T14:29:45.470848+00:00",
+        "page_sha256": "f3ae0b985a870ec97982975cfc3618363f7718c0ab44c66a3cf9026700ee88bb",
+        "cache_status": "network",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/11_Print_Output.html"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/10_3_Post_Files",
+      "scope": "complete-page",
+      "content_chars": 11278,
+      "content_sha256": "fc0388e0159794e2b867a463c3bf526804ccbffef7115ffcc719e6f87ff36afc",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/10_3_Post_Files.html",
+        "retrieved_at": "2026-12-30T14:29:45.444888+00:00",
+        "page_sha256": "39d099a15654d5551c5303b00e004fa379bcfbb3ad599a18aa394797f6f9323f",
+        "cache_status": "network",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/10_3_Post_Files.html"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/16_Material_Properties",
+      "scope": "complete-page",
+      "content_chars": 5310,
+      "content_sha256": "c0580361808ccb63230aa1fd9aabf5c3c69e3ca211e871a21eeeb68bce7403d1",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_Material_Properties.html",
+        "retrieved_at": "2026-12-30T13:38:02.515484+00:00",
+        "page_sha256": "bdb60216f6afb36700a97ae39829787c4f2b9a4ccf92bc910465da8750d6822d",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_Material_Properties.html"
+      }
+    },
+    {
+      "doc_id": "handbook/output_files/4_output.json",
+      "scope": "complete-page",
+      "content_chars": 26988,
+      "content_sha256": "a881da09d353ef93b9bfd04cd1eed1c56ab32e3259d70aa737df9ae5ac7bd3ac",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/output_files/4_output.json.html",
+        "retrieved_at": "2026-12-30T14:29:45.389295+00:00",
+        "page_sha256": "cb6716c064c71006fe1f4fb7bc1b0695c5fcd71c4350e22e94a8c9d8200828cd",
+        "cache_status": "network",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/output_files/4_output.json.html"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/calculation_formula",
+      "scope": "complete-page",
+      "content_chars": 3919,
+      "content_sha256": "e4933f9baf66f3a32f934a0fbbebc13bd312c759bef43a6f63e5db0aae76bbac",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/calculation_formula.html",
+        "retrieved_at": "2026-12-30T14:29:45.259411+00:00",
+        "page_sha256": "e5fb25ab914b746c4a71c6af2e2878f804b3818de96a024c9b5eaae8c64ba0ec",
+        "cache_status": "network",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/calculation_formula.html"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/2_Analysis_Type",
+      "scope": "complete-page",
+      "content_chars": 7704,
+      "content_sha256": "e9b7cf4148ff0d4359cf2a656708a4180de2302d8162ee1587d3c20c9a0f4925",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/2_Analysis_Type.html",
+        "retrieved_at": "2026-12-30T14:29:46.372926+00:00",
+        "page_sha256": "4d597968a4fa4d5c0518be59fbf8e9b12d0ff9f602a29aed4cd6e6ccab3beadc",
+        "cache_status": "network",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/2_Analysis_Type.html"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/13_Boundary_Conditions",
+      "scope": "complete-page",
+      "content_chars": 11013,
+      "content_sha256": "0350fdf049d9984a25a1aef3bdf5761dc94563d5397cad1561f200c63d7eeafe",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/13_Boundary_Conditions.html",
+        "retrieved_at": "2026-12-30T13:38:02.749487+00:00",
+        "page_sha256": "b846561e5e39fac1264e74abd4b8b9123021a35e79066e06aa3d8c54da71bca8",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/13_Boundary_Conditions.html"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/17_4_PHICOIL",
+      "scope": "complete-page",
+      "content_chars": 4896,
+      "content_sha256": "0e2ef2006b1fc720e137038c6d769f0b2fc597b6867b4a00485a43bfe6f0fc93",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_4_PHICOIL.html",
+        "retrieved_at": "2026-12-30T13:38:02.780541+00:00",
+        "page_sha256": "0e7a0427c632b0d971bd999529ffd358dcabb72f01914f4cd4afd16dec6d9d05",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_4_PHICOIL.html"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/17_8_CIRCUIT",
+      "scope": "complete-page",
+      "content_chars": 16990,
+      "content_sha256": "d8fefe4d4d5e67c42860e064de816eadaf01cd511a347ac0349d4a1f0afe4fc8",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_8_CIRCUIT.html",
+        "retrieved_at": "2026-12-30T14:29:57.438869+00:00",
+        "page_sha256": "7ad7c6ec3b819ea3060f591a62ad0dd3070be901c67a554cb5d3df09cdd9b03d",
+        "cache_status": "network",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_8_CIRCUIT.html"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/17_1_COIL",
+      "scope": "complete-selected-section",
+      "section": "time-id",
+      "content_chars": 1005,
+      "content_sha256": "84af6ce661575d5b3e2c6e86b081b1e42248435aab15cf2798ca59f1dee7d5a4",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_1_COIL.html",
+        "retrieved_at": "2026-12-30T13:59:00.575753+00:00",
+        "page_sha256": "4ffccce827615fbbc6c87933dfaa2b02cedf9e3004f2d6e6c1501ca03f0a5c93",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_1_COIL.html#time-id"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/17_1_COIL",
+      "scope": "complete-selected-section",
+      "section": "current",
+      "content_chars": 189,
+      "content_sha256": "1ef8c2cb47fef4c89692052b48ee0655ccb6d12efa8a20a57739cd7f04cb29bb",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_1_COIL.html",
+        "retrieved_at": "2026-12-30T13:59:00.575753+00:00",
+        "page_sha256": "4ffccce827615fbbc6c87933dfaa2b02cedf9e3004f2d6e6c1501ca03f0a5c93",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_1_COIL.html#current"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/16_1_3D_Element_Properties",
+      "scope": "complete-selected-section",
+      "section": "mu",
+      "content_chars": 1346,
+      "content_sha256": "8e07f7c1651a2aaa98a6823997e7acbf6c14a55772f27bc1563addf02895d47a",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html",
+        "retrieved_at": "2026-12-30T13:38:02.541308+00:00",
+        "page_sha256": "b7e2c9780a09d67a90d2545538c05d9f4db6837b1ca45cb189ceb5aaadcda32c",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html#mu"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/16_1_3D_Element_Properties",
+      "scope": "complete-selected-section",
+      "section": "bh-curve-id",
+      "content_chars": 635,
+      "content_sha256": "ecb1623b1e7856fb0679c6417c65477e35ba926970b3c021baaf96288919f4e9",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html",
+        "retrieved_at": "2026-12-30T13:38:02.541308+00:00",
+        "page_sha256": "b7e2c9780a09d67a90d2545538c05d9f4db6837b1ca45cb189ceb5aaadcda32c",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html#bh-curve-id"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/16_1_3D_Element_Properties",
+      "scope": "complete-selected-section",
+      "section": "packing",
+      "content_chars": 1134,
+      "content_sha256": "1c2f9cbec7d782a1931438dd14731680df0f39c32aef150e1e16e796ac99bb45",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html",
+        "retrieved_at": "2026-12-30T13:38:02.541308+00:00",
+        "page_sha256": "b7e2c9780a09d67a90d2545538c05d9f4db6837b1ca45cb189ceb5aaadcda32c",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html#packing"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/16_1_3D_Element_Properties",
+      "scope": "complete-selected-section",
+      "section": "potential",
+      "content_chars": 808,
+      "content_sha256": "407a23b63e476914663d533dfcbf55f73345055d1c31f6f1e5e46b81b4c1dfc6",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html",
+        "retrieved_at": "2026-12-30T13:38:02.541308+00:00",
+        "page_sha256": "b7e2c9780a09d67a90d2545538c05d9f4db6837b1ca45cb189ceb5aaadcda32c",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html#potential"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/18_Time_Function",
+      "scope": "complete-selected-section",
+      "section": "id5",
+      "content_chars": 1691,
+      "content_sha256": "e4e467a1ef8d82f8c4ced78317321113ba7ee178befe094f6352c937d9c76f64",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/18_Time_Function.html",
+        "retrieved_at": "2026-12-30T14:29:57.594747+00:00",
+        "page_sha256": "0c98069a4e9c06a7522fcad41ddd2c73017a5ada3efebb6d7e73f5ead3f93aa2",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/18_Time_Function.html#id5"
+      }
+    },
+    {
+      "doc_id": "handbook/inputControl/20_BH_Curve",
+      "scope": "complete-selected-section",
+      "section": "id4",
+      "content_chars": 1951,
+      "content_sha256": "49d285ee12baffe9327197003f6a0236ee7ebd3f8e01e05619907fdbdf74cf73",
+      "source": {
+        "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/20_BH_Curve.html",
+        "retrieved_at": "2026-12-30T14:29:57.465225+00:00",
+        "page_sha256": "e1594b7642ac34bcfc42866833de88781181206bd00cd6ff066f55e9be4f60ff",
+        "cache_status": "fresh-cache",
+        "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/20_BH_Curve.html#id4"
+      }
+    }
+  ],
+  "notes": [
+    "9 complete pages and 8 complete selected sections across 13 documents; metadata fragments are not counted as full pages.",
+    "FORCE_NODAL had zero search hits; force search and known indexed document IDs supplied the relevant input/output chapters.",
+    "The TYPE=2 extra-region output mapping is not validated against real output; no unpublished JSON fields are invented."
+  ],
+  "reader_accepted": false,
+  "solver_executed": false,
+  "force_result_compared": false,
+  "skill_guided_smoke": {
+    "query": "force",
+    "total_matches": 13,
+    "method": "Read authored SKILL.md from the repository; follow its public Docs MCP lookup instructions. No global skill installation or automatic discovery test.",
+    "readings": [
+      {
+        "doc_id": "handbook/inputControl/11_Print_Output",
+        "section": "force-nodal",
+        "content_chars": 2291,
+        "content_sha256": "b8495333fa64f50215c474b9ef5562b583f667d5a1e61ca94fbb8a7eb6725268",
+        "source": {
+          "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/11_Print_Output.html",
+          "retrieved_at": "2026-12-30T14:29:45.470848+00:00",
+          "page_sha256": "f3ae0b985a870ec97982975cfc3618363f7718c0ab44c66a3cf9026700ee88bb",
+          "cache_status": "fresh-cache",
+          "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/11_Print_Output.html#force-nodal"
+        }
+      },
+      {
+        "doc_id": "handbook/inputControl/10_3_Post_Files",
+        "section": "force-nodal",
+        "content_chars": 340,
+        "content_sha256": "7e05db91f9472322ade2f5d863a457d2db6700e3f17e7be69c691e5971538c7b",
+        "source": {
+          "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/10_3_Post_Files.html",
+          "retrieved_at": "2026-12-30T14:29:45.444888+00:00",
+          "page_sha256": "39d099a15654d5551c5303b00e004fa379bcfbb3ad599a18aa394797f6f9323f",
+          "cache_status": "fresh-cache",
+          "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/10_3_Post_Files.html#force-nodal"
+        }
+      },
+      {
+        "doc_id": "handbook/inputControl/16_Material_Properties",
+        "section": "extend-total-extend-total-for-coil-json",
+        "content_chars": 1179,
+        "content_sha256": "94fcc264836471502ece80752e74ede359340554b75bc6ca02308578a17e3e41",
+        "source": {
+          "public_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_Material_Properties.html",
+          "retrieved_at": "2026-12-30T13:38:02.515484+00:00",
+          "page_sha256": "bdb60216f6afb36700a97ae39829787c4f2b9a4ccf92bc910465da8750d6822d",
+          "cache_status": "fresh-cache",
+          "citation_url": "https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_Material_Properties.html#extend-total-extend-total-for-coil-json"
+        }
+      }
+    ],
+    "solver_executed": false
+  }
+}

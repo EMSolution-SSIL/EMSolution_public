@@ -96,6 +96,13 @@ PANELS = {
     "emsolution-results": ["handbook/output_files/4_output.json", "handbook/inputControl/9_Output_Step",
         "handbook/inputControl/11_Print_Output", "handbook/usage/postprocessing/flux_current",
         "handbook/usage/postprocessing/force", "handbook/usage/postprocessing/frequency"],
+    "emsolution-solenoid-actuator": ["handbook/inputControl/2_Analysis_Type",
+        "handbook/inputControl/16_Material_Properties", "handbook/inputControl/16_1_3D_Element_Properties",
+        "handbook/inputControl/20_BH_Curve", "handbook/inputControl/17_1_COIL",
+        "handbook/inputControl/17_4_PHICOIL", "handbook/inputControl/17_8_CIRCUIT",
+        "handbook/inputControl/18_Time_Function", "handbook/inputControl/13_Boundary_Conditions",
+        "handbook/inputControl/11_Print_Output", "handbook/inputControl/10_3_Post_Files",
+        "handbook/inputControl/calculation_formula", "handbook/output_files/4_output.json"],
     "emsolution-transformer-reactor": ["handbook/inputControl/2_Analysis_Type",
         "handbook/inputControl/16_1_3D_Element_Properties", "handbook/inputControl/16_2_2D_Element_Properties",
         "handbook/inputControl/20_BH_Curve", "handbook/inputControl/17_1_COIL",
@@ -124,7 +131,7 @@ def render(root=ROOT):
                 if entry["docs_version"] == version and entry["language"] == "ja" and entry["category"] == category:
                     output.append(f'- [{entry["title"]}]({entry["public_url"]})')
             output.append("")
-    output += ["## このキットの機器・ケース", "", "- [PMSMの設定ガイド](../guides/devices/pmsm.md)", "- [Dモデルのケーススタディ](../case-studies/pmsm-dmodel/README.md)", "- [変圧器・リアクトルの設定ガイド](../guides/devices/transformer-reactor.md)", "- [ギャップ付き鉄心リアクトル](../case-studies/gapped-core-reactor/README.md)", ""]
+    output += ["## このキットの機器・ケース", "", "- [PMSMの設定ガイド](../guides/devices/pmsm.md)", "- [Dモデルのケーススタディ](../case-studies/pmsm-dmodel/README.md)", "- [変圧器・リアクトルの設定ガイド](../guides/devices/transformer-reactor.md)", "- [ギャップ付き鉄心リアクトル](../case-studies/gapped-core-reactor/README.md)", "- [ソレノイド・アクチュエータの設定ガイド](../guides/devices/solenoid-actuator.md)", "- [静止位置の電磁力ケース](../case-studies/solenoid-static-force/README.md)", ""]
     (root / "docs/topic-map.md").write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
     for name, paths in PANELS.items():
         lines = ["# このskillで参照する公開Docs", "",
@@ -172,6 +179,21 @@ def render(root=ROOT):
     reactor_manifest["docs"]["evidence"] = "docs-evidence.json"
     shutil.copyfile(root / "docs/transformer-reactor-mcp-evidence.json", reactor_skill / "assets/docs-evidence.json")
     (reactor_skill / "assets/manifest.json").write_text(json.dumps(reactor_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    solenoid_skill = root / "skills/emsolution-solenoid-actuator"
+    solenoid_guide = (root / "guides/devices/solenoid-actuator.md").read_text(encoding="utf-8")
+    solenoid_guide = solenoid_guide.replace("../../case-studies/solenoid-static-force/README.md", "case-brief.md")
+    (solenoid_skill / "references/solenoid-actuator-guide.md").write_text(solenoid_guide, encoding="utf-8")
+    solenoid_brief = (root / "case-studies/solenoid-static-force/README.md").read_text(encoding="utf-8")
+    solenoid_brief = solenoid_brief.replace("../../guides/devices/solenoid-actuator.md", "solenoid-actuator-guide.md")
+    for filename in ["study-request.json", "manifest.json"]:
+        solenoid_brief = solenoid_brief.replace("](" + filename + ")", "](../assets/" + filename + ")")
+    (solenoid_skill / "references/case-brief.md").write_text(solenoid_brief, encoding="utf-8")
+    (solenoid_skill / "assets").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(root / "case-studies/solenoid-static-force/study-request.json", solenoid_skill / "assets/study-request.json")
+    solenoid_manifest = json.loads((root / "case-studies/solenoid-static-force/manifest.json").read_text(encoding="utf-8"))
+    solenoid_manifest["docs"]["evidence"] = "docs-evidence.json"
+    shutil.copyfile(root / "docs/solenoid-actuator-mcp-evidence.json", solenoid_skill / "assets/docs-evidence.json")
+    (solenoid_skill / "assets/manifest.json").write_text(json.dumps(solenoid_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     package = root / "mcp_servers/emsolution"
     if package.exists():
         target = package / "emsolution_mcp/data/catalog.json"

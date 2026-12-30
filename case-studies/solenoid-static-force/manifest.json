@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "case_id": "solenoid-static-force",
+  "origin": "Original fixed-position settings-preparation case; no external model redistributed",
+  "verification": {
+    "workflow_prepared": true,
+    "docs_retrieved": true,
+    "reader_accepted": false,
+    "solver_executed": false,
+    "convergence_checked": false,
+    "force_result_compared": false
+  },
+  "baseline_input": null,
+  "mesh_files": [],
+  "cad_redistributed": false,
+  "execution_status": "on-hold",
+  "docs": {
+    "version": "2026.09",
+    "language": "ja",
+    "evidence": "../../docs/solenoid-actuator-mcp-evidence.json"
+  },
+  "unresolved_groups": [
+    "model-and-fixed-position",
+    "material-and-excitation",
+    "force-target-and-air-layer",
+    "mesh-and-boundary",
+    "coordinates-sign-and-comparison"
+  ],
+  "next_checks": [
+    "Obtain real input/mesh and fixed-position reference when preparation resumes",
+    "Bind material/source/force-region IDs and verify normalization",
+    "Confirm reader acceptance separately",
+    "Run and compare only after a separate execution request"
+  ]
+}
