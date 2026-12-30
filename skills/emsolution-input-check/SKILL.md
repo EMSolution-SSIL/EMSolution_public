@@ -11,6 +11,8 @@ license: "See references/licensing/LICENSE.md"
 3. 既存のemso-check-inputが導入済みなら、その版を記録してJSON出力を使う。導入されていなければ仕様に基づく確認範囲を明示する。
 4. 指摘を、確定エラー・注意・未検証・利用者の判断が必要な事項に分け、根拠と提案差分を示す。
 
+公開仕様を読むときは、利用可能なら[Docs MCP](references/docs-mcp.md)でキーを検索し本文の条件・JSON書式を取得する。例えばPOTNODEはsearch_docs(query=POTNODE, docs_version=対象版, language=ja)から進む。MCPは入力ファイルの検査を行わない。
+
 ~~~powershell
 emso-check-input C:/work/case/input.json --format json
 ~~~

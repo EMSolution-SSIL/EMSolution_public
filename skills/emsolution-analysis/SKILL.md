@@ -12,6 +12,8 @@ license: "See references/licensing/LICENSE.md"
 4. 実行が依頼範囲に含まれる場合だけ、導入済みの通常のEMSolution/pyemsol環境を使う。この公開キット自体には実行サーバーやソルバーはない。
 5. 実際の終了・出力・収束を確認し、入力の受理と物理量の比較を分けて記録する。
 
+仕様を調べる際は[任意のDocs MCP](references/docs-mcp.md)を使える。pyemsolの手順はsearch_docs(query=pyemsol, category=execution, docs_version=対象版, language=ja)で探し、本文を読んで実環境と照合する。Docsの取得だけではpyemsolの導入・実行は行われない。
+
 機器別の確認では巻線・磁化・電流/角度規約、積厚/セクター/回路倍率を確認する。PMSMのDモデルを明示した場合だけ対応case skillの手順を使う。
 
 ログがない・途中で停止した・出力が古い場合は未確認/失敗として扱い、既存のoutput.jsonの存在だけで今回の成功としない。ソルバー設定や材料を一律にサンプルへ変更しない。

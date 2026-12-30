@@ -135,6 +135,7 @@ def render(root=ROOT):
         target = root / "skills" / name / "references/docs-links.md"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        shutil.copyfile(root / "docs/using-docs-mcp.md", target.parent / "docs-mcp.md")
         for filename in ["LICENSE.md", "LICENSE-DOCUMENTATION.md", "LICENSE-SAMPLE-CODE.md", "NOTICE.md", "TRADEMARKS.md"]:
             license_target = root / "skills" / name / "references/licensing" / filename
             license_target.parent.mkdir(parents=True, exist_ok=True)

@@ -40,3 +40,22 @@ PR #1の最終確認後にmainへマージし、そのmainからDocs MCPを実�
 確認環境はWindows、Python 3.13.12、MCP SDK 1.28.1。stdioではprotocol 2025-11-25で接続しました。pydantic-settings 2.16.4のSDK内部forward-reference警告がstderrに出ますが、抑制せず接続・呼出しを確認しました。
 
 この段階でも製品実行、入力checkerのMCP adapter、Dモデルの実解析、ユーザーのMCP設定変更は行っていません。MCPが参照するのは既公開Docsサイトで、非公開原稿やeditorではありません。
+
+
+## skillsからのDocs MCP利用確認（2026-12-30）
+
+会話で利用可能なMCPを直接使い、既存5 skillsの手順を読んで、次の代表的な検索/本文取得経路を確認しました。skillの自動選択・全機器での振舞いや実解析を保証する試験ではありません。
+
+| skill | 対象版・代表経路 | 取得結果 |
+| --- | --- | --- |
+| Docs | 2026.09 ja / POTNODE検索→本文 | 2候補、本文3,162文字 |
+| 入力確認 | 同POTNODE→返されたjson節 | JSON書式286文字、キーを保持 |
+| 解析計画 | 2026.09 ja / pyemsol・execution分類→Python実行 | 2候補、本文4,086文字 |
+| 結果確認 | 2026.09 ja / output.json検索→出力定義 | 8候補、本文26,988文字 |
+| PMSM Dモデル | 2026.09 ja / pmsm＋MAGNET→磁化ソース | 1候補、本文27,873文字 |
+
+上記本文はtruncated=falseを確認。検索0件でも仕様やモデルの不存在を意味しない例として、2026.09のDモデル検索0件を確認しました。Nextの同検索は部分モデル換算ガイド1件ですが、Dモデル固有の完成入力ではありません。ケースの外部出典はこのMCPの範囲外と案内します。
+
+MCPの接続登録とskill配置が別である点、単独導入に必要な呼出し例、doc_idとidの区別、版/言語・節・分割、失敗/空本文/cache、資料取得と検査/実行の区別を補足しました。agents/openai.yamlにMCP必須依存や新しい起動ポリシーは追加していません。
+
+共通案内の正本はdocs/using-docs-mcp.mdです。scripts/catalog.py renderで5 skillのreferences/docs-mcp.mdへ同一内容を配布します。skillを単独コピーしても他skillやrepo相対パスに依存しません。
