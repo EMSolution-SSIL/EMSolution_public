@@ -312,3 +312,5 @@
 
 - [PMSMの設定ガイド](../guides/devices/pmsm.md)
 - [Dモデルのケーススタディ](../case-studies/pmsm-dmodel/README.md)
+- [変圧器・リアクトルの設定ガイド](../guides/devices/transformer-reactor.md)
+- [ギャップ付き鉄心リアクトル](../case-studies/gapped-core-reactor/README.md)

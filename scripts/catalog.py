@@ -96,6 +96,13 @@ PANELS = {
     "emsolution-results": ["handbook/output_files/4_output.json", "handbook/inputControl/9_Output_Step",
         "handbook/inputControl/11_Print_Output", "handbook/usage/postprocessing/flux_current",
         "handbook/usage/postprocessing/force", "handbook/usage/postprocessing/frequency"],
+    "emsolution-transformer-reactor": ["handbook/inputControl/2_Analysis_Type",
+        "handbook/inputControl/16_1_3D_Element_Properties", "handbook/inputControl/16_2_2D_Element_Properties",
+        "handbook/inputControl/20_BH_Curve", "handbook/inputControl/17_1_COIL",
+        "handbook/inputControl/17_4_PHICOIL", "handbook/inputControl/17_8_CIRCUIT",
+        "handbook/inputControl/18_Time_Function", "handbook/inputControl/13_Boundary_Conditions",
+        "handbook/inputControl/4_Shape_Function_Order_Added_Features",
+        "handbook/inputControl/10_3_Post_Files", "handbook/inputControl/11_Print_Output"],
     "emsolution-case-pmsm-dmodel": ["api/examples", "api/reference",
         "handbook/inputControl/14_Periodic_Boundary_Conditions", "handbook/inputControl/17_7_MAGNET",
         "handbook/inputControl/17_9_NETWORK", "handbook/inputControl/18_Time_Function",
@@ -117,7 +124,7 @@ def render(root=ROOT):
                 if entry["docs_version"] == version and entry["language"] == "ja" and entry["category"] == category:
                     output.append(f'- [{entry["title"]}]({entry["public_url"]})')
             output.append("")
-    output += ["## このキットの機器・ケース", "", "- [PMSMの設定ガイド](../guides/devices/pmsm.md)", "- [Dモデルのケーススタディ](../case-studies/pmsm-dmodel/README.md)", ""]
+    output += ["## このキットの機器・ケース", "", "- [PMSMの設定ガイド](../guides/devices/pmsm.md)", "- [Dモデルのケーススタディ](../case-studies/pmsm-dmodel/README.md)", "- [変圧器・リアクトルの設定ガイド](../guides/devices/transformer-reactor.md)", "- [ギャップ付き鉄心リアクトル](../case-studies/gapped-core-reactor/README.md)", ""]
     (root / "docs/topic-map.md").write_text("\n".join(output).rstrip() + "\n", encoding="utf-8")
     for name, paths in PANELS.items():
         lines = ["# このskillで参照する公開Docs", "",
@@ -150,6 +157,21 @@ def render(root=ROOT):
     brief = brief.replace("manifest.jsonは出典と確認段階を記録します。", "公開キット全体のcase manifestは出典と確認段階を記録します。")
     (root / "skills/emsolution-case-pmsm-dmodel/references/case-brief.md").write_text(brief, encoding="utf-8")
     shutil.copyfile(root / "case-studies/pmsm-dmodel/study-request.json", root / "skills/emsolution-case-pmsm-dmodel/assets/study-request.json")
+    reactor_skill = root / "skills/emsolution-transformer-reactor"
+    reactor_guide = (root / "guides/devices/transformer-reactor.md").read_text(encoding="utf-8")
+    reactor_guide = reactor_guide.replace("../../case-studies/gapped-core-reactor/README.md", "case-brief.md")
+    (reactor_skill / "references/transformer-reactor-guide.md").write_text(reactor_guide, encoding="utf-8")
+    reactor_brief = (root / "case-studies/gapped-core-reactor/README.md").read_text(encoding="utf-8")
+    reactor_brief = reactor_brief.replace("../../guides/devices/transformer-reactor.md", "transformer-reactor-guide.md")
+    for filename in ["study-request.json", "manifest.json"]:
+        reactor_brief = reactor_brief.replace("](" + filename + ")", "](../assets/" + filename + ")")
+    (reactor_skill / "references/case-brief.md").write_text(reactor_brief, encoding="utf-8")
+    (reactor_skill / "assets").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(root / "case-studies/gapped-core-reactor/study-request.json", reactor_skill / "assets/study-request.json")
+    reactor_manifest = json.loads((root / "case-studies/gapped-core-reactor/manifest.json").read_text(encoding="utf-8"))
+    reactor_manifest["docs"]["evidence"] = "docs-evidence.json"
+    shutil.copyfile(root / "docs/transformer-reactor-mcp-evidence.json", reactor_skill / "assets/docs-evidence.json")
+    (reactor_skill / "assets/manifest.json").write_text(json.dumps(reactor_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     package = root / "mcp_servers/emsolution"
     if package.exists():
         target = package / "emsolution_mcp/data/catalog.json"
