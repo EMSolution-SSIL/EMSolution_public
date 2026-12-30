@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "case_id": "gapped-core-reactor",
+  "origin": "Original settings-preparation case; no external model redistributed",
+  "verification": {
+    "workflow_prepared": true,
+    "docs_retrieved": true,
+    "reader_accepted": false,
+    "solver_executed": false,
+    "convergence_checked": false,
+    "physical_reference_compared": false
+  },
+  "baseline_input": null,
+  "mesh_files": [],
+  "cad_redistributed": false,
+  "docs": {
+    "version": "2026.09",
+    "language": "ja",
+    "evidence": "../../docs/transformer-reactor-mcp-evidence.json"
+  },
+  "execution_status": "on-hold",
+  "unresolved_groups": [
+    "product-and-baseline",
+    "geometry-and-dimension",
+    "materials-and-bh",
+    "winding-and-normalization",
+    "mesh-and-boundary",
+    "evaluation-and-tolerance"
+  ],
+  "next_checks": [
+    "Obtain model information when input creation or native verification is resumed",
+    "Bind real mesh/material/source/output IDs without changing existing data",
+    "Verify product reader acceptance separately",
+    "Run and compare only after a separate execution request"
+  ]
+}

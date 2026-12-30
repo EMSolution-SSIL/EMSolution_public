@@ -1,0 +1,4 @@
+interface:
+  display_name: "EMSolution 変圧器・リアクトル"
+  short_description: "鉄心・ギャップ・巻線励磁の設定と未確定条件を公開Docsで確認する"
+  default_prompt: "$emsolution-transformer-reactor を使って、2026.09のギャップ付き鉄心リアクトルの設定方法・注意点・不足情報を整理し、MCPで根拠資料を取得してください。実解析は保留してください。"

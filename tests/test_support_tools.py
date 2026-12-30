@@ -161,7 +161,11 @@ class DistributionTests(unittest.TestCase):
     def test_offline_kit_validation(self):
         report = validate_kit.validate()
         self.assertTrue(report["ok"], report)
-        self.assertEqual(len(report["skills"]), 5)
+        self.assertEqual(set(report["skills"]), {
+            "emsolution-docs", "emsolution-input-check", "emsolution-analysis",
+            "emsolution-results", "emsolution-case-pmsm-dmodel",
+            "emsolution-transformer-reactor"
+        })
     def test_local_virtual_environment_is_not_a_distributed_asset(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); (root / ".venv").mkdir(); (root / "docs").mkdir()

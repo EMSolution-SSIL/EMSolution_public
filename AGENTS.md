@@ -7,6 +7,7 @@
 - 仕様を探す場合はskills/emsolution-docs、入力の確認はemsolution-input-checkを読む。
 - 一般の解析はemsolution-analysis、保存結果の確認はemsolution-resultsを使う。
 - Dモデルを明示した作業ではemsolution-case-pmsm-dmodelを読む。一般的なPMSM依頼を勝手にDモデルへ置き換えない。
+- 変圧器・リアクトルの設定はemsolution-transformer-reactorを使う。最小のギャップ付き鉄心リアクトルは設定準備用で、完成した解析モデルではない。
 - 一度に全skill・全Docsを読まず、該当するreferencesから進む。
 - 公開仕様の取得にemsolution_docsを使う場合は、各skillのreferences/docs-mcp.md（生成元docs/using-docs-mcp.md）を必要時に読む。MCP未導入でも公開URLを参照できる。
 

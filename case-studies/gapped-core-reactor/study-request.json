@@ -1,0 +1,73 @@
+{
+  "kind": "gapped-core-reactor-study-request",
+  "schema_version": 1,
+  "case_id": "gapped-core-reactor",
+  "stage": "settings-preparation",
+  "docs": {
+    "version": "2026.09",
+    "language": "ja"
+  },
+  "product_build": null,
+  "purpose": [
+    "static-current-driven-magnetic-field-planning"
+  ],
+  "geometry": {
+    "dimension": null,
+    "core_dimensions_m": null,
+    "core_cross_section_m2": null,
+    "magnetic_path_length_m": null,
+    "gap_lengths_m": null,
+    "stack_length_m": null
+  },
+  "materials": {
+    "core_grade": null,
+    "bh_data_source": null,
+    "linear_relative_permeability": null,
+    "temperature_c": null,
+    "packing_factor": null,
+    "packing_direction": null
+  },
+  "excitation": {
+    "source_type": null,
+    "turn_count": null,
+    "current_dc_a": null,
+    "current_direction_reference": null,
+    "source_normalization_current_a": null,
+    "circuit_representation": null,
+    "region_factor": null,
+    "region_parallel": null
+  },
+  "bindings": {
+    "core_mat_ids": null,
+    "air_mat_ids": null,
+    "winding_mat_ids": null,
+    "inlet_smat_id": null,
+    "bh_curve_id": null,
+    "coord_id": null,
+    "potential_id": null,
+    "series_id": null,
+    "power_supply_id": null,
+    "time_id": null,
+    "flux_smat_id": null
+  },
+  "boundary": {
+    "outer_air_extent_m": null,
+    "far_boundary_condition": null,
+    "symmetry_planes": null,
+    "distance_judge_m": null
+  },
+  "evaluation": {
+    "b_regions": null,
+    "flux_orientation_reference": null,
+    "inductance_definition": null,
+    "acceptance_criteria": null
+  },
+  "model_input": null,
+  "mesh_files": [],
+  "execution": {
+    "status": "on-hold",
+    "solver_executed": false,
+    "reader_accepted": false
+  },
+  "note": "Planning data only, not EMSolution/pyemsol input. Null and empty lists mean unprovided/unresolved; do not replace them with zero or fabricated IDs."
+}
