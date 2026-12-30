@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.local/
+.cache/
+.coverage
+local-validation.json
+*.dxf
+*.pyd
+*.dll
+*.lic
