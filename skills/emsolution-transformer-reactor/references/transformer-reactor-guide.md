@@ -10,7 +10,11 @@
 
 三次元・二次元平面・軸対称の選択は形状から決める。例えば通常の角形鉄心を便宜的に軸対称にしない。二次元平面では積厚と端部漏れの扱い、縮小モデルでは巻線・境界・倍率の整合を確認する。
 
+<a id="materials-202609"></a>
+
 ## 2. 解析種別・材料・ギャップ
+
+JSONの16_Material_Propertiesはオブジェクトで、その中の16_1_3D_Element_Propertiesは配列。各要素の正のMAT_IDを実メッシュへ結び、MagneticPropertyに磁気特性を記述する。省略可能な16_2_2D_Element_Propertiesも配列で、専用ギャップ要素などの面物性に使う。件数は配列長から決まり、テキストのNO_MAT_IDS・NO_SMAT_IDSをJSONの件数キーとして追加しない。
 
 | 設定箇所 | 最小ケースでの選び方・注意 |
 | --- | --- |
@@ -23,7 +27,9 @@
 
 B-HはH[A/m]・B[T]。通常の等方性曲線は原点から始まる2点以上とし、後続の正値、勾配や外挿域を元資料と照合する。電磁鋼板の型式・温度・方向が不明なら未確定とする。積層の平均Bと鉄部Bは区別して記録する。静磁界では渦電流・鉄損を評価できないため、これを理由に既存の導電率や損失データを削除しない。
 
-根拠: [解析種別](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/2_Analysis_Type.html)、[体積物性](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html)、[B-H](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/20_BH_Curve.html)、[面物性・専用ギャップ要素](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_2_2D_Element_Properties.html)。
+根拠: [物性JSONの階層](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_Material_Properties.html)、[解析種別](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/2_Analysis_Type.html)、[体積物性](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html)、[B-H](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/20_BH_Curve.html)、[面物性・専用ギャップ要素](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_2_2D_Element_Properties.html)。
+
+<a id="excitation-202609"></a>
 
 ## 3. 巻線と電流を結ぶ
 
@@ -38,17 +44,38 @@ B-HはH[A/m]・B[T]。通常の等方性曲線は原点から始まる2点以上
 
 例えばソースの規格化CURRENTをNにし、接続した電流関数をI[A]とする規約なら起磁力はNIとなる。すでにソース側がNIを含む場合へNやIを再度掛けない。符号・巻き方向・電源接続と、どの値を変えて電流掃引するかを記録する。回路接続したCOILのTIME_IDは0とし、回路側で時間関数を指定する。直接時間関数を使う既存入力は、その規約を確認して保持する。
 
-PHICOILは巻線領域と流入面の条件を満たすメッシュが必要。CAL_Je=0/1の意味と、ソースのSIGMAと物性のSIGMAの役割を分ける。静磁界の準備用として渦電流を評価済みとはしない。
+PHICOILの流入面はBn=0面または周期対称面に置く条件がある。SMAT_IDが正で定義済みでも、任意の切断面を流入面に選べるとは限らない。周期面を通じてつながる巻線のPART分けも本文で確認する。CAL_Je=0/1の意味と、ソースのSIGMAと渦電流用物性SIGMAの役割を分ける。静磁界の準備用として渦電流を評価済みとはしない。
+
+### ソースとポテンシャル領域
+
+物性のPOTENTIALは0がトータルポテンシャル領域、1以上が変形ポテンシャル領域を表す。鉄心・導体はトータル領域に置き、外部ソースCOILは変形領域内または計算領域外に置く条件を照合する。COIL.POTENTIALは対応する変形領域の番号へ結ぶため、鉄心・空気・コイルに一律の値を設定しない。これらの領域条件が成立するかは実メッシュで確認する。
+
+第3章の全体のポテンシャル方式と、物性ごとの領域番号は区別する。磁性体を含む磁気スカラーポテンシャル方式（第3章のPOTENTIAL=1,3）ではEXTEND_TOTAL_for_COIL=1とする条件がある。節点力を求める場合にも領域拡張の条件があるが、本ケースでは方式・メッシュ・評価目的が未確定のため一律に採用しない。[物性の領域条件](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_1_3D_Element_Properties.html#potential)と[領域拡張](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_Material_Properties.html)を併せて読む。
 
 CIRCUITの外部L/RとCOILの内部インダクタンスを重複計上しない。COILの自己・相互インダクタンスを必要とする場合はCALC_INDと積分要素の要否を確認する。解析領域の倍率REGION_FACTOR、回路並列数REGION_PARALLEL、電源と系列の出力範囲は別々に記録し、PMSM等のセクター倍率を流用しない。NETWORKは別の接続表現であり、CIRCUITの行列や既定値をそのまま移さない。
 
 根拠: [COIL](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_1_COIL.html)、[PHICOIL](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_4_PHICOIL.html)、[CIRCUIT](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_8_CIRCUIT.html)、[時間関数18.1](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/18_Time_Function.html#id5)、[CALC_IND](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/4_Shape_Function_Order_Added_Features.html#calc-ind)。
 
+<a id="boundaries-202609"></a>
+
 ## 4. 空間境界・メッシュ
 
 外側の空気領域と遠方境界、対称面、ギャップ近傍の分割をセットで確認する。対称性は鉄心形状だけで決めず巻線電流の向きも含めて判断する。FAR_BOUNDARY_CONDITIONや対称面は、他のモデルの設定値をコピーして確定しない。JSONの13_Boundary_ConditionsではFAR_BOUNDARY_CONDITIONと正のDISTANCE_JUDGEが必要で、境界値2の場合は無限境界の追加設定も必要。
 
-ギャップ端部ではフリンジングが生じる。ギャップ幅方向の分割数を固定の万能値にせず、将来の検証計画に局所細分化と空気領域拡大の比較を置く。DISTANCE_JUDGEはメッシュの最小間隔と比較し、細いギャップの面を誤認する大きさにしない。
+以下は静磁界での意味。遠方境界は外側境界、DIRICHLET_PLANE/NEUMANN_PLANEは指定する平面であり、用途を分けて選ぶ。電界解析の同名項目の説明を流用しない。
+
+| 項目・値 | 磁界で課す条件 | 採用前の確認 |
+| --- | --- | --- |
+| FAR_BOUNDARY_CONDITION=0 | Bn=0（磁束が面に沿う） | 外側空気領域とポテンシャル領域に対して適切か |
+| FAR_BOUNDARY_CONDITION=1 | Ht=0（磁場が面に垂直に入る） | 外側境界でこの条件を置く根拠があるか |
+| FAR_BOUNDARY_CONDITION=2 | 無限境界要素 | INFINITE_BOUNDARY_CONDITIONのBE_CENTER等を実形状に合わせる |
+| FAR_BOUNDARY_CONDITION=3 | 外部COILのHtを与える | COILがメッシュ外にあり、全領域がトータル領域という条件を満たすか |
+| DIRICHLET_PLANE | Bn=0 | 指定面で形状と電流方向の対称性が成立するか |
+| NEUMANN_PLANE | Ht=0 | 同上。形状が対称という理由だけでは選ばない |
+
+Bnは磁束密度の法線成分、Htは磁場の接線成分。遠方境界の条件は、トータル領域では全磁場、変形領域では外部COIL磁場を除いた誘起磁場に作用する点にも注意する。最小ケースという理由で0や2を既定の採用値にしない。
+
+ギャップ端部ではフリンジングが生じる。ギャップ幅方向の分割数を固定の万能値にせず、将来の検証計画に局所細分化と空気領域拡大の比較を置く。DISTANCE_JUDGEは正の値をm単位で指定し、最小節点間距離より小さくする。細いギャップの面を誤認する大きさにしない。判定距離の調整と、メッシュ自体の細分化は別の確認項目として扱う。
 
 根拠: [境界条件](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/13_Boundary_Conditions.html)。
 
