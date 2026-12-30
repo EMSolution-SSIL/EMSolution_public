@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import urllib.request
@@ -24,9 +25,18 @@ def strict_json(path):
         raise ValueError("Invalid JSON constant: " + value)
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object, parse_constant=invalid)
 
+def public_files(root):
+    ignored = {".git", ".local", ".venv", "venv", ".cache", "build", "dist", "__pycache__"}
+    for directory, folders, names in os.walk(root):
+        folders[:] = [name for name in folders if name not in ignored and not name.endswith(".egg-info")]
+        for name in names:
+            yield Path(directory) / name
+
 def relative_link_errors(root):
     errors = []
-    for path in root.rglob("*.md"):
+    for path in public_files(root):
+        if path.suffix != ".md":
+            continue
         if any(part.startswith(".") or part == "__pycache__" for part in path.relative_to(root).parts):
             continue
         for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
@@ -50,7 +60,9 @@ def check_url(url):
 def validate(root=ROOT, *, live=False):
     errors = relative_link_errors(root)
     json_count = 0
-    for path in root.rglob("*.json"):
+    for path in public_files(root):
+        if path.suffix != ".json":
+            continue
         if ".git" in path.parts or ".local" in path.parts:
             continue
         strict_json(path)

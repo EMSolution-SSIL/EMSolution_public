@@ -2,11 +2,12 @@
 
 EMSolution / pyemsolを使うための公開支援資材です。製品ソースとは独立して、Agent Skills、公開Docsの分類索引、機器別ガイドとケーススタディを管理します。
 
-初期版には汎用4 skillとPMSM Dモデル用1 skillがあります。MCPサーバー・ソルバー・製品バイナリは含みません。製品未導入でも公開Docsの検索とケースの準備を利用できます。
+汎用4 skill、PMSM Dモデル用1 skillと、公開Docsを検索・取得する読取り専用stdio MCPがあります。ソルバー・製品バイナリは含みません。製品未導入でも資料の検索・本文取得とケースの準備を利用できます。
 
 | 入口 | 用途 |
 | --- | --- |
 | [公開Docs分類リンク集](docs/topic-map.md) | 版・分類から仕様や設定ガイドを探す |
+| [Docs用MCP](mcp_servers/emsolution/README.md) | 公開版一覧・検索・本文取得・関連ガイド |
 | [セットアップ](docs/setup.md) | skillの導入、検索、検証 |
 | [対応範囲](docs/compatibility.md) | 文書版、静的確認、実行確認の区別 |
 | [初期版の検証](docs/validation.md) | helper・skill・公開リンクの確認と未実施範囲 |

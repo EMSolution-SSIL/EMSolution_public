@@ -9,3 +9,7 @@ local-validation.json
 *.pyd
 *.dll
 *.lic
+
+*.egg-info/
+dist/
+build/

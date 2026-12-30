@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emsolution-docs-mcp"
+version = "0.1.0"
+description = "Read-only search and retrieval for published EMSolution Docs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.28.1"]
+license = "LicenseRef-SSIL-Support"
+license-files = ["licenses/*.md"]
+
+[project.scripts]
+emsolution-docs-mcp = "emsolution_mcp.server:main"
+emsolution-docs = "emsolution_mcp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["emsolution_mcp*"]
+
+[tool.setuptools.package-data]
+emsolution_mcp = ["data/*.json"]

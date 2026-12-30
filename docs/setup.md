@@ -1,6 +1,6 @@
 # セットアップ
 
-この初期版のhelperはPython 3.10以降の標準ライブラリのみを使います。Docsの検索・skill導入にEMSolution/pyemsolは不要です。
+一般のhelperはPython 3.10以降の標準ライブラリのみを使います。Docs用MCPはPython 3.11以降と公式MCP SDKを使う別パッケージです。いずれもEMSolution/pyemsolは不要です。
 
 ## skillを導入する
 
@@ -21,7 +21,7 @@ python scripts/catalog.py search "RMS" --version next --device pmsm
 python scripts/catalog.py search "" --version 2026.09 --category materials --limit 20
 ~~~
 
-検索は同梱のメタデータ索引を使い、本文の全文検索ではありません。結果の公開URLを通常のWeb読取りで開いてください。MCPがある環境では利用可能な読取りtoolを使っても構いませんが、このrepoにMCPサーバー実装はありません。
+検索は同梱のメタデータ索引を使い、本文の全文検索ではありません。結果の公開URLを通常のWeb読取りで開いてください。MCPがある環境では利用可能な読取りtoolを使っても構いませんが、[Docs用MCPの導入・登録・利用方法](../mcp_servers/emsolution/README.md)も利用できます。
 
 ## 索引を更新する
 
