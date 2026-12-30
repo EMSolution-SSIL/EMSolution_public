@@ -2,7 +2,7 @@
 
 EMSolution / pyemsolを使うための公開支援資材です。製品ソースとは独立して、Agent Skills、公開Docsの分類索引、機器別ガイドとケーススタディを管理します。
 
-汎用4 skill、PMSM Dモデル用1 skill、変圧器・リアクトル用1 skillと、公開Docsを検索・取得する読取り専用stdio MCPがあります。ソルバー・製品バイナリは含みません。製品未導入でも資料の検索・本文取得とケースの準備を利用できます。
+汎用4 skill、PMSM Dモデル用1 skill、変圧器・リアクトル用1 skill、ソレノイド・電磁アクチュエータ用1 skillと、公開Docsを検索・取得する読取り専用stdio MCPがあります。ソルバー・製品バイナリは含みません。製品未導入でも資料の検索・本文取得とケースの準備を利用できます。
 
 | 入口 | 用途 |
 | --- | --- |
@@ -15,6 +15,8 @@ EMSolution / pyemsolを使うための公開支援資材です。製品ソース
 | [PMSMガイド](guides/devices/pmsm.md) | 巻線・電流・磁化・運動・結果評価の確認 |
 | [変圧器・リアクトルガイド](guides/devices/transformer-reactor.md) | 鉄心・ギャップ・巻線・境界・磁束/Lの設定準備 |
 | [ギャップ付き鉄心リアクトルcase](case-studies/gapped-core-reactor/README.md) | 最小ケースの手順と未確定項目 |
+| [ソレノイド・アクチュエータガイド](guides/devices/solenoid-actuator.md) | 固定位置の力評価法・空気層・積算対象・境界・符号 |
+| [静止位置の電磁力case](case-studies/solenoid-static-force/README.md) | 最小ケースの設定準備と未確定項目（[検証範囲](docs/solenoid-actuator-validation.md)） |
 | [Dモデルcase](case-studies/pmsm-dmodel/README.md) | 公開資料に基づく設定・再現準備 |
 
 ## Skills
@@ -25,6 +27,7 @@ EMSolution / pyemsolを使うための公開支援資材です。製品ソース
 | [emsolution-input-check](skills/emsolution-input-check/SKILL.md) | 入力の単位・キー・参照・既存データ保持を確認する |
 | [emsolution-analysis](skills/emsolution-analysis/SKILL.md) | 既存モデルの解析計画と導入済み製品の利用手順を作る |
 | [emsolution-results](skills/emsolution-results/SKILL.md) | 保存結果の単位・評価窓・換算・未確認範囲を確認する |
+| [emsolution-solenoid-actuator](skills/emsolution-solenoid-actuator/SKILL.md) | ソレノイドの静止位置の力評価に必要な設定を準備する |
 | [emsolution-transformer-reactor](skills/emsolution-transformer-reactor/SKILL.md) | 変圧器・リアクトルの設定を整理し、最小リアクトルケースを準備する |
 | [emsolution-case-pmsm-dmodel](skills/emsolution-case-pmsm-dmodel/SKILL.md) | 4極24スロットDモデルを明示した作業を進める |
 

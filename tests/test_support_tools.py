@@ -164,7 +164,7 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(set(report["skills"]), {
             "emsolution-docs", "emsolution-input-check", "emsolution-analysis",
             "emsolution-results", "emsolution-case-pmsm-dmodel",
-            "emsolution-transformer-reactor"
+            "emsolution-transformer-reactor", "emsolution-solenoid-actuator"
         })
     def test_local_virtual_environment_is_not_a_distributed_asset(self):
         with tempfile.TemporaryDirectory() as temp:

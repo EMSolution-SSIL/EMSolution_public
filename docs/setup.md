@@ -25,6 +25,12 @@ python scripts/install_skills.py emsolution-case-pmsm-dmodel --destination C:/wo
 python scripts/install_skills.py emsolution-transformer-reactor --destination C:/work/case/.agents/skills --dry-run
 ~~~
 
+ソレノイド・電磁アクチュエータの静止位置での力評価を準備する場合はemsolution-solenoid-actuatorを追加できます。位置・材料・電流・IDは利用者のモデルへ対応付ける計画項目で、完成した解析モデルは含みません。
+
+~~~powershell
+python scripts/install_skills.py emsolution-solenoid-actuator --destination C:/work/case/.agents/skills --dry-run
+~~~
+
 Codex CLI/IDEでは$emsolution-docs等の名前を明示して依頼でき、デスクトップではskill一覧から選択できます。導入しても表示されなければホストを再起動し、配置先・有効状態・重複名を確認してください。
 
 同名の導入済みskillがある場合は上書きせず終了します。更新する場合は既存内容を比較し、利用者が別名退避・置換先を決めてください。AGENTS.mdやMCP設定は変更しません。rootのAGENTSはこのrepoを開いたときに使い、解析workspace用はtemplates/AGENTS.analysis.mdを必要に応じて統合します。
@@ -60,6 +66,7 @@ codex mcp get emsolution_docs --json
 | emsolution-input-check | 既存POTNODE入力を保持して、対象版の型・条件・参照IDを確認する |
 | emsolution-analysis | 既存モデル用のpyemsol実行手順を対象版Docsで調べ、実行前の計画にまとめる |
 | emsolution-results | output.jsonの定義を調べ、手元の保存結果と評価窓・倍率を照合する |
+| emsolution-solenoid-actuator | 2026.09のforce検索から節点力・空気層・出力の本文を取得し、固定位置の力評価の設定と不足を整理する |
 | emsolution-transformer-reactor | 2026.09のギャップ付き鉄心リアクトルについてCOIL・B-H・境界の本文を取得し、設定と未確定項目を整理する |
 | emsolution-case-pmsm-dmodel | Dモデルを指定し、既存入力の磁化設定をMAGNET本文とケースの出典から確認する |
 

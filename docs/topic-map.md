@@ -314,3 +314,5 @@
 - [Dモデルのケーススタディ](../case-studies/pmsm-dmodel/README.md)
 - [変圧器・リアクトルの設定ガイド](../guides/devices/transformer-reactor.md)
 - [ギャップ付き鉄心リアクトル](../case-studies/gapped-core-reactor/README.md)
+- [ソレノイド・アクチュエータの設定ガイド](../guides/devices/solenoid-actuator.md)
+- [静止位置の電磁力ケース](../case-studies/solenoid-static-force/README.md)

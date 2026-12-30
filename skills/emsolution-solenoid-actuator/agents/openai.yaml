@@ -1,0 +1,4 @@
+interface:
+  display_name: "EMSolution ソレノイド・アクチュエータ"
+  short_description: "静止位置の電磁力評価に必要な材料・励磁・領域・境界条件を確認する"
+  default_prompt: "$emsolution-solenoid-actuator を使って、2026.09のソレノイドの固定位置における電磁力評価の設定方法・注意点・未確定項目を整理し、MCPで根拠資料を取得してください。実解析は保留してください。"
