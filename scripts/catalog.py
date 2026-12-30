@@ -144,6 +144,7 @@ def render(root=ROOT):
     guide = guide.replace("公開Docsの入力設定、目的別ガイド、Dモデルの具体的な出典は各skillのreferences/docs-links.mdとcase-studies/pmsm-dmodelを参照してください。", "公開Docsはdocs-links.md、Dモデルの出典と手順はcase-brief.mdを参照してください。")
     (root / "skills/emsolution-case-pmsm-dmodel/references/pmsm-guide.md").write_text(guide, encoding="utf-8")
     brief = (root / "case-studies/pmsm-dmodel/README.md").read_text(encoding="utf-8")
+    brief = brief.replace("../../guides/devices/pmsm.md", "pmsm-guide.md")
     brief = brief.replace("expected/README.mdには評価する量を記載しています。参照元の数値を汎用の合格基準にしていません。", "比較する量・条件はpmsm-guide.mdを参照。参照元の数値を汎用の合格基準にしていません。")
     brief = brief.replace("study-request.jsonはこの支援キットの計画用JSON", "../assets/study-request.jsonはこの支援キットの計画用JSON")
     brief = brief.replace("manifest.jsonは出典と確認段階を記録します。", "公開キット全体のcase manifestは出典と確認段階を記録します。")
