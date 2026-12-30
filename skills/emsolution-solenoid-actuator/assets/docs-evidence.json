@@ -339,6 +339,203 @@
   "reader_accepted": false,
   "solver_executed": false,
   "force_result_compared": false,
+  "installed_skill_followup": {
+    "checked_on_utc": "2026-12-30",
+    "method": "Explicitly invoked the installed skill, read its references, and followed its Docs MCP lookup workflow in a conversation where the host listed the skill.",
+    "explicit_skill_invocation_verified": true,
+    "implicit_selection_quality_verified": false,
+    "docs_version": "2026.09",
+    "language": "ja",
+    "searches": [
+      {
+        "query": "BH",
+        "total_matches": 19
+      },
+      {
+        "query": "COIL",
+        "total_matches": 32
+      },
+      {
+        "query": "force",
+        "total_matches": 13
+      },
+      {
+        "query": "BOUNDARY",
+        "total_matches": 8
+      },
+      {
+        "query": "FORCE_NODAL",
+        "total_matches": 0
+      }
+    ],
+    "complete_page_doc_ids": [
+      "handbook/inputControl/16_Material_Properties",
+      "handbook/inputControl/11_Print_Output",
+      "handbook/inputControl/10_3_Post_Files",
+      "handbook/inputControl/13_Boundary_Conditions",
+      "handbook/inputControl/2_Analysis_Type",
+      "handbook/inputControl/17_4_PHICOIL",
+      "handbook/inputControl/17_8_CIRCUIT"
+    ],
+    "complete_selected_sections": [
+      {
+        "doc_id": "handbook/inputControl/16_1_3D_Element_Properties",
+        "section": "mu",
+        "content_chars": 1346,
+        "content_sha256": "8e07f7c1651a2aaa98a6823997e7acbf6c14a55772f27bc1563addf02895d47a"
+      },
+      {
+        "doc_id": "handbook/inputControl/16_1_3D_Element_Properties",
+        "section": "bh-curve-id",
+        "content_chars": 635,
+        "content_sha256": "ecb1623b1e7856fb0679c6417c65477e35ba926970b3c021baaf96288919f4e9"
+      },
+      {
+        "doc_id": "handbook/inputControl/16_1_3D_Element_Properties",
+        "section": "packing",
+        "content_chars": 1134,
+        "content_sha256": "1c2f9cbec7d782a1931438dd14731680df0f39c32aef150e1e16e796ac99bb45"
+      },
+      {
+        "doc_id": "handbook/inputControl/16_1_3D_Element_Properties",
+        "section": "potential",
+        "content_chars": 808,
+        "content_sha256": "407a23b63e476914663d533dfcbf55f73345055d1c31f6f1e5e46b81b4c1dfc6"
+      },
+      {
+        "doc_id": "handbook/inputControl/17_1_COIL",
+        "section": "time-id",
+        "content_chars": 1005,
+        "content_sha256": "84af6ce661575d5b3e2c6e86b081b1e42248435aab15cf2798ca59f1dee7d5a4"
+      },
+      {
+        "doc_id": "handbook/inputControl/17_1_COIL",
+        "section": "current",
+        "content_chars": 189,
+        "content_sha256": "1ef8c2cb47fef4c89692052b48ee0655ccb6d12efa8a20a57739cd7f04cb29bb"
+      },
+      {
+        "doc_id": "handbook/inputControl/18_Time_Function",
+        "section": "id5",
+        "content_chars": 1691,
+        "content_sha256": "e4e467a1ef8d82f8c4ced78317321113ba7ee178befe094f6352c937d9c76f64"
+      },
+      {
+        "doc_id": "handbook/inputControl/20_BH_Curve",
+        "section": "id4",
+        "content_chars": 1951,
+        "content_sha256": "49d285ee12baffe9327197003f6a0236ee7ebd3f8e01e05619907fdbdf74cf73"
+      },
+      {
+        "doc_id": "handbook/output_files/4_output.json",
+        "section": "force-nodal",
+        "content_chars": 2350,
+        "content_sha256": "73ef4f4ad73c6c2870f2e51d45e152ca9320f2a962ddd31f617fec4486f112b3"
+      },
+      {
+        "doc_id": "handbook/inputControl/11_Print_Output",
+        "section": "force-nodal",
+        "content_chars": 2291,
+        "content_sha256": "b8495333fa64f50215c474b9ef5562b583f667d5a1e61ca94fbb8a7eb6725268"
+      },
+      {
+        "doc_id": "handbook/inputControl/10_3_Post_Files",
+        "section": "force-nodal",
+        "content_chars": 340,
+        "content_sha256": "7e05db91f9472322ade2f5d863a457d2db6700e3f17e7be69c691e5971538c7b"
+      },
+      {
+        "doc_id": "handbook/inputControl/10_3_Post_Files",
+        "section": "force-j-b",
+        "content_chars": 1251,
+        "content_sha256": "8e1cc9e506baf9d382e94db5fb2d42cb44b684e8a6bc6abfead7cfcb867919ac"
+      },
+      {
+        "doc_id": "handbook/inputControl/10_3_Post_Files",
+        "section": "coil-force",
+        "content_chars": 375,
+        "content_sha256": "4f76c840a26a7439509ba557548ac36c2bf27df7854a53ef375927a442f71f58"
+      }
+    ],
+    "page_sources": [
+      {
+        "doc_id": "handbook/inputControl/16_Material_Properties",
+        "page_sha256": "bdb60216f6afb36700a97ae39829787c4f2b9a4ccf92bc910465da8750d6822d",
+        "retrieved_at": "2026-12-30T15:21:34.954117+00:00",
+        "cache_status": "fresh-cache"
+      },
+      {
+        "doc_id": "handbook/inputControl/11_Print_Output",
+        "page_sha256": "f3ae0b985a870ec97982975cfc3618363f7718c0ab44c66a3cf9026700ee88bb",
+        "retrieved_at": "2026-12-30T16:15:11.450525+00:00",
+        "cache_status": "fresh-cache"
+      },
+      {
+        "doc_id": "handbook/inputControl/10_3_Post_Files",
+        "page_sha256": "39d099a15654d5551c5303b00e004fa379bcfbb3ad599a18aa394797f6f9323f",
+        "retrieved_at": "2026-12-30T16:15:11.255566+00:00",
+        "cache_status": "fresh-cache"
+      },
+      {
+        "doc_id": "handbook/inputControl/13_Boundary_Conditions",
+        "page_sha256": "b846561e5e39fac1264e74abd4b8b9123021a35e79066e06aa3d8c54da71bca8",
+        "retrieved_at": "2026-12-30T16:15:11.326769+00:00",
+        "cache_status": "fresh-cache"
+      },
+      {
+        "doc_id": "handbook/inputControl/2_Analysis_Type",
+        "page_sha256": "4d597968a4fa4d5c0518be59fbf8e9b12d0ff9f602a29aed4cd6e6ccab3beadc",
+        "retrieved_at": "2026-12-30T16:15:46.299815+00:00",
+        "cache_status": "network"
+      },
+      {
+        "doc_id": "handbook/inputControl/17_4_PHICOIL",
+        "page_sha256": "0e7a0427c632b0d971bd999529ffd358dcabb72f01914f4cd4afd16dec6d9d05",
+        "retrieved_at": "2026-12-30T16:15:46.277279+00:00",
+        "cache_status": "network"
+      },
+      {
+        "doc_id": "handbook/inputControl/17_8_CIRCUIT",
+        "page_sha256": "7ad7c6ec3b819ea3060f591a62ad0dd3070be901c67a554cb5d3df09cdd9b03d",
+        "retrieved_at": "2026-12-30T16:15:46.300020+00:00",
+        "cache_status": "network"
+      },
+      {
+        "doc_id": "handbook/inputControl/16_1_3D_Element_Properties",
+        "page_sha256": "b7e2c9780a09d67a90d2545538c05d9f4db6837b1ca45cb189ceb5aaadcda32c",
+        "retrieved_at": "2026-12-30T16:15:11.173248+00:00",
+        "cache_status": "fresh-cache"
+      },
+      {
+        "doc_id": "handbook/inputControl/17_1_COIL",
+        "page_sha256": "4ffccce827615fbbc6c87933dfaa2b02cedf9e3004f2d6e6c1501ca03f0a5c93",
+        "retrieved_at": "2026-12-30T16:15:11.525175+00:00",
+        "cache_status": "fresh-cache"
+      },
+      {
+        "doc_id": "handbook/inputControl/18_Time_Function",
+        "page_sha256": "0c98069a4e9c06a7522fcad41ddd2c73017a5ada3efebb6d7e73f5ead3f93aa2",
+        "retrieved_at": "2026-12-30T16:15:29.605314+00:00",
+        "cache_status": "fresh-cache"
+      },
+      {
+        "doc_id": "handbook/inputControl/20_BH_Curve",
+        "page_sha256": "e1594b7642ac34bcfc42866833de88781181206bd00cd6ff066f55e9be4f60ff",
+        "retrieved_at": "2026-12-30T16:15:29.748694+00:00",
+        "cache_status": "fresh-cache"
+      },
+      {
+        "doc_id": "handbook/output_files/4_output.json",
+        "page_sha256": "cb6716c064c71006fe1f4fb7bc1b0695c5fcd71c4350e22e94a8c9d8200828cd",
+        "retrieved_at": "2026-12-30T16:15:29.528987+00:00",
+        "cache_status": "fresh-cache"
+      }
+    ],
+    "note": "All listed scopes were returned with truncated=false. Initial metadata fragments are excluded. Source timestamps are the original retrieval times, including fresh-cache responses. Links are in readings/skill_guided_smoke and the guide.",
+    "reader_accepted": false,
+    "solver_executed": false,
+    "force_result_compared": false
+  },
   "skill_guided_smoke": {
     "query": "force",
     "total_matches": 13,

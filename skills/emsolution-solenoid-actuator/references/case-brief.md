@@ -23,6 +23,25 @@
 | 空気層と境界 | [領域と境界](solenoid-actuator-guide.md#air-boundary) | ポテンシャル方式、空気層、外側領域、対称面、メッシュ |
 | 出力の解釈 | [座標・符号](solenoid-actuator-guide.md#force-results) | 出力と対象の対応、評価軸、換算・比較条件 |
 
+<a id="settings-checklist"></a>
+
+## 実モデルとの照合欄
+
+公開Docs 2026.09・jaで確認した条件を、実モデルへ採用するときの確認欄。資料を取得しただけではチェックせず、元入力・メッシュ・材料資料と対応が取れた項目にだけチェックする。現在は実モデル未提供のため、すべて未確認のままにする。
+
+- [ ] **固定位置・解析種別**：位置の原点・正方向・有限空隙と既存形状を対応付ける。直流静磁界のSTATIC=1、AC/TRANSIENT/STEADY_CURRENT=0を候補とし、線形かB-H非線形かを決める。運動入力を自動追加しない。
+- [ ] **材料の対応**：鉄心・可動子・巻線・空気のMAT_IDを特定する。空気の相対MU=1と実材料のMU/B-Hを区別し、B-Hを使う場合は曲線ID、H/Bの単位・先頭(0,0)・点数・非負の傾きとNON_LINEAR=1を照合する。
+- [ ] **励磁の定義**：COIL/PHICOILを選び、巻数N・実電流I・規格化CURRENT・向きを記録する。PHICOILなら巻線MAT_IDSと正の流入面SMAT_IDを結び、Bn=0面または周期対称面であることを確認する。
+- [ ] **電源への接続**：CIRCUITを使う場合、ソースSERIES_ID→SERIES_IDS→電源PS_ID/TYPE/TIME_ID→時間関数の参照をたどる。回路接続COILのTIME_ID=0、電流源TYPE=0、定数関数のC0/TEXPを確認し、INITIAL_CURRENTで静磁界電流を代用しない。
+- [ ] **力の対象と保存**：実可動子の物性別・空気を含む領域別・面別のどれを採用するか決める。11章FORCE_NODALのTYPEと、必要時の10.3章の分布保存を別に記録する。FORCE_REGIONSの存在でTYPE=2になる条件、面物性の実在、NとN/m³を確認する。
+- [ ] **表面節点と空気層**：対象周囲に一層以上の空気があり、対象表面の節点がトータルポテンシャル領域に入ることを確認する。必要なEXTEND_TOTAL_for_COILの条件を照合し、FORCE_REGIONSへのID追加だけで済ませない。
+- [ ] **外側境界・対称面**：遠方境界とDIRICHLET/NEUMANNの条件を電流の向き・ポテンシャル領域と照合する。無限境界なら追加データを指定し、必須のDISTANCE_JUDGE[m]が正で最小節点間距離より小さいことを確認する。
+- [ ] **結果の読み方**：可動子とpropertyNum/積算対象、出力座標と評価軸・正方向、対称処理と実機換算を記録する。全装置のtotalを可動子の吸引力とせず、TYPE=2の追加領域と実出力の対応は実行再開後に確認する。
+
+詳しい入力条件と根拠リンクは[材料・励磁](solenoid-actuator-guide.md#material-excitation)、[力出力](solenoid-actuator-guide.md#force-method)、[空気層・境界](solenoid-actuator-guide.md#air-boundary)を参照する。
+
+計画JSONでは、材料出典はmaterials、N/Iと規格化はexcitation、対象・評価軸はforce_evaluation、空気層と境界はmesh_and_boundary、実IDはbindingsへ記録する。未提供の値/IDはnull、元入力はmodel_input=null、メッシュはmesh_files=[]のままとし、このチェックリストに合わせて数値を仮置きしない。
+
 <a id="unresolved"></a>
 
 ## 未確定項目（再開時の重要順）
