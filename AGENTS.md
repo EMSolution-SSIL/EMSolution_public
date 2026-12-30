@@ -8,10 +8,11 @@
 - 一般の解析はemsolution-analysis、保存結果の確認はemsolution-resultsを使う。
 - Dモデルを明示した作業ではemsolution-case-pmsm-dmodelを読む。一般的なPMSM依頼を勝手にDモデルへ置き換えない。
 - 一度に全skill・全Docsを読まず、該当するreferencesから進む。
+- 公開仕様の取得にemsolution_docsを使う場合は、各skillのreferences/docs-mcp.md（生成元docs/using-docs-mcp.md）を必要時に読む。MCP未導入でも公開URLを参照できる。
 
 ## 根拠・版・モデル
 
-公開Docsの版と言語を記録する。既定はdocs/catalog.jsonのlatest。Nextのガイドを参照する場合は明示し、対象製品の機能に自動適用しない。利用者の製品/pyemsol/checkerの版と検査範囲を別に記録する。
+公開Docsの版と言語を記録する。MCPでは公開list_docs_versionsのlatestを解決して版を固定し、同梱helperではdocs/catalog.jsonのsnapshotであることを示す。Nextのガイドを参照する場合は明示し、対象製品の機能に自動適用しない。利用者の製品/pyemsol/checkerの版と検査範囲を別に記録する。
 
 入力・メッシュ・材料・巻線・回路・境界・ユーザー指定の数値条件を保持する。抜粋は元入力へ統合する案として示し、未提供のID・結線・相基準・倍率を推測しない。既存結果は上書きせず別フォルダーで比較する。
 

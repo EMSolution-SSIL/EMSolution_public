@@ -9,6 +9,7 @@ EMSolution / pyemsolを使うための公開支援資材です。製品ソース
 | [公開Docs分類リンク集](docs/topic-map.md) | 版・分類から仕様や設定ガイドを探す |
 | [Docs用MCP](mcp_servers/emsolution/README.md) | 公開版一覧・検索・本文取得・関連ガイド |
 | [セットアップ](docs/setup.md) | skillの導入、検索、検証 |
+| [skillsからDocs MCPを使う](docs/using-docs-mcp.md) | 接続確認・引数例・版/分割・取得範囲 |
 | [対応範囲](docs/compatibility.md) | 文書版、静的確認、実行確認の区別 |
 | [初期版の検証](docs/validation.md) | helper・skill・公開リンクの確認と未実施範囲 |
 | [PMSMガイド](guides/devices/pmsm.md) | 巻線・電流・磁化・運動・結果評価の確認 |

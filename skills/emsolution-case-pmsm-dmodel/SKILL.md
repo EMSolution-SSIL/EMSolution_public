@@ -15,6 +15,8 @@ license: "See references/licensing/LICENSE.md"
 5. CADから準備する場合は提供元から取得する。完成したEMSolutionモデルがない場合は不足データを示す。eMotorSolutionの公開形状生成経路を使う作業は、同製品のセットアップと区別して進める。
 6. 実行依頼があれば入力差分と条件をまとめて通常の製品環境を使う。誘起電圧、平均トルク、コギング等を同じ定義・窓・倍率で評価する。
 
+公開仕様は[任意のDocs MCP](references/docs-mcp.md)でも取得できる。get_related_guides(device=pmsm, goal=MAGNET, docs_version=対象版, language=ja)等で目的を絞り、本文を読む。Dモデル固有の出典はcase-brief.mdに従う。Dモデル検索0件をモデル未対応と断定せず、一般仕様から巻線・磁化・条件を推測で補わない。
+
 ## 引き渡すもの
 
 採用した入力/メッシュ・版・励磁/運動/材料・換算・出力先、収束と比較の結果、未確認範囲を残す。

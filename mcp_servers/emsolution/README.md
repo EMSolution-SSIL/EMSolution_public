@@ -17,6 +17,10 @@ MCP SDKは公開の安定版1.28.1を固定して使用します。製品のPyth
 python -m pip wheel ./mcp_servers/emsolution --no-deps -w dist
 ~~~
 
+## skillsとの組合せ
+
+MCPサーバーの導入とskillの配置は別作業です。[セットアップ](../../docs/setup.md)でskillの導入先を選び、[共通の呼出し例と注意点](../../docs/using-docs-mcp.md)を参照してください。汎用4＋PMSM1の各skillには、単独導入先でも読めるreferences/docs-mcp.mdを同梱しています。MCPを必須依存にする設定は追加しません。
+
 ## MCPへの登録例
 
 Codexの設定例です。パスは自分の環境へ置き換えてください。本キットは設定を書き換えません。

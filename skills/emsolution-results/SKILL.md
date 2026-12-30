@@ -15,6 +15,8 @@ license: "See references/licensing/LICENSE.md"
 emso-post export C:/work/case/output.json --out C:/work/case-exports
 ~~~
 
+出力の定義を調べる際は[任意のDocs MCP](references/docs-mcp.md)でsearch_docs(query=output.json, docs_version=対象版, language=ja)から該当本文/節を取得できる。ローカルの結果データはMCPへ送らず、出力定義と手元のファイルを別に照合する。
+
 保存波形が整数周期や等間隔でないとき、FFT/基波/THDを無条件に算出しない。変換で捨てる点や窓の取り方があるなら説明する。2D積厚やセクター換算が既に適用されていないか確認し、二重換算を避ける。
 
 公開レポートの数値を自分で再計算した値として報告しない。未収束、出力定義不足、必要な損失未計算は、観測値とは分けて残す。
