@@ -1,6 +1,6 @@
 # EMSolution公開支援資材を扱うagentへ
 
-このrepoは利用者向けのskills・公開資料索引・ケースの準備を管理する。EMSolution/pyemsol本体やMCPサーバーは含まない。
+このrepoは利用者向けのskills・公開資料索引・ケースの準備と、公開Docsの読取り専用MCPを管理する。EMSolution/pyemsol本体や計算実行サーバーは含まない。
 
 ## 作業を選ぶ
 
@@ -23,8 +23,10 @@
 
 ## このrepoを変更する場合
 
-Python helperは標準ライブラリを基本とする。判定ルールを本体readerから再実装せず、導入済みchecker/APIに接続する。
+一般のPython helperは標準ライブラリを基本とする。Docs用MCPは別パッケージで公式SDKを使い、製品Pythonとは分離できる。判定ルールを本体readerから再実装せず、導入済みchecker/APIに接続する。
 
 変更したhelperはpython -m unittest discover -s tests -vで検証する。索引更新時はpython scripts/catalog.py refresh、python scripts/catalog.py renderを実行し、python scripts/validate_kit.py --check-liveで公開リンクを確認する。生成されたtopic-mapとskill内リンク集は手で別々に編集しない。
+
+MCPを変更したときは、導入済みの専用venvでpython -m unittest discover -s mcp_servers/emsolution/tests -vを実行する。wheelにもcatalogとライセンスを含める。ライブ試験は公開サイトへの読取りに限定する。
 
 ユーザーのAGENTSやMCP設定を自動上書きしない。skillの動作にMCPが必須でないことを保持する。

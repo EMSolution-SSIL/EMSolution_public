@@ -15,24 +15,12 @@ import urllib.parse
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "mcp_servers/emsolution"))
+from emsolution_mcp.catalog import normalized, parse_sphinx, page_path, select_version, search
 BASE = "https://emsolution-ssil.github.io/EMSolutionDocs/"
 CATALOG = ROOT / "docs/catalog.json"
 
-def normalized(value):
-    return unicodedata.normalize("NFKC", str(value)).casefold()
 
-def parse_sphinx(text):
-    text = text.strip()
-    prefix = "Search.setIndex("
-    if not text.startswith(prefix):
-        raise ValueError("Not a Sphinx search index")
-    body = text[len(prefix):].rstrip(";").rstrip()
-    if not body.endswith(")"):
-        raise ValueError("Incomplete Sphinx search index")
-    result = json.loads(body[:-1])
-    if not isinstance(result, dict) or len(result["docnames"]) != len(result["titles"]):
-        raise ValueError("Invalid search index document list")
-    return result
 
 def public_bytes(relative):
     url = urllib.parse.urljoin(BASE, relative)
@@ -44,11 +32,6 @@ def public_bytes(relative):
             raise ValueError("Unexpected redirect outside published Docs")
         return response.read()
 
-def page_path(value):
-    path = PurePosixPath(value)
-    if path.is_absolute() or ".." in path.parts or "\\" in value or "://" in value:
-        raise ValueError("Unsafe public document path")
-    return path.as_posix()
 
 def classify(path, title, topics):
     category, devices, aliases = "overview", set(), set()
@@ -98,33 +81,7 @@ def refresh(root=ROOT):
 def load_catalog(path=CATALOG):
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
-def select_version(catalog, version):
-    version = catalog["latest"] if version == "latest" else version
-    if version not in {e["docs_version"] for e in catalog["entries"]}:
-        raise ValueError("Unknown Docs version: " + version)
-    return version
 
-def search(catalog, query="", *, version="latest", language="ja", category=None, device=None, limit=10):
-    version = select_version(catalog, version)
-    if language not in {"ja", "en"} or limit < 1:
-        raise ValueError("Use language ja/en and positive limit")
-    tokens = normalized(query).split()
-    ranked = []
-    for entry in catalog["entries"]:
-        if entry["docs_version"] != version or entry["language"] != language:
-            continue
-        if category and entry["category"] != category:
-            continue
-        if device and device not in entry["devices"]:
-            continue
-        title = normalized(entry["title"])
-        haystack = normalized(" ".join([entry["title"], entry["doc_id"], entry["category"],
-                                       *entry["aliases"], *entry["devices"]]))
-        if not all(token in haystack for token in tokens):
-            continue
-        score = sum(5 if token in title else 1 for token in tokens)
-        ranked.append((-score, entry["doc_id"], entry))
-    return [item[2] for item in sorted(ranked, key=lambda item: (item[0], item[1]))[:limit]]
 
 PANELS = {
     "emsolution-docs": ["index", "handbook/inputControl/input", "api/reference",
@@ -191,6 +148,15 @@ def render(root=ROOT):
     brief = brief.replace("manifest.jsonは出典と確認段階を記録します。", "公開キット全体のcase manifestは出典と確認段階を記録します。")
     (root / "skills/emsolution-case-pmsm-dmodel/references/case-brief.md").write_text(brief, encoding="utf-8")
     shutil.copyfile(root / "case-studies/pmsm-dmodel/study-request.json", root / "skills/emsolution-case-pmsm-dmodel/assets/study-request.json")
+    package = root / "mcp_servers/emsolution"
+    if package.exists():
+        target = package / "emsolution_mcp/data/catalog.json"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / "docs/catalog.json", target)
+        for filename in ["LICENSE.md", "LICENSE-DOCUMENTATION.md", "LICENSE-SAMPLE-CODE.md", "NOTICE.md", "TRADEMARKS.md"]:
+            target = package / "licenses" / filename
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(root / filename, target)
     return Counter((e["docs_version"], e["language"]) for e in catalog["entries"])
 
 def main(argv=None):

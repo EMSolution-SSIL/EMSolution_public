@@ -8,7 +8,7 @@ license: "See references/licensing/LICENSE.md"
 
 1. 対象製品と確認したい内容を整理し、Docs版と言語を決める。指定がなければ公開latestを使い、解決した版を回答へ書く。
 2. [分類済み公開リンク](references/docs-links.md)から必要なページを選ぶ。キット全体があればscripts/catalog.py searchで入力キー・日本語/英語の別名・機器を検索できる。
-3. 実際に利用可能なWeb/GitHub/MCPの読取り機能で本文を開き、該当節と依存する条件を読む。このskillに専用MCPは必須ではない。
+3. MCPが導入済みならlist_docs_versionsで版を確認し、search_docsで候補を探しget_docで該当節を読む。機器/目的からはget_related_guidesを使える。truncated=trueならnext_offsetで続きを取得し、content_sha256を引き継いでからコード例を利用する。MCPがなければ通常のWeb読取りで同じ公開URLを開く。このskillにMCPは必須ではない。
 4. 文書版、該当ページ/節、要点、未取得/未確認の内容を示す。
 
 ## 版と根拠

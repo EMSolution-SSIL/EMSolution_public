@@ -59,6 +59,11 @@ class CatalogTests(unittest.TestCase):
         pairs = {(e["docs_version"], e["language"]) for e in data["entries"]}
         self.assertEqual(pairs, {("2026.09", "ja"), ("2026.09", "en"), ("next", "ja"), ("next", "en")})
         self.assertTrue(catalog.search(data, "POTNODE"))
+    def test_catalog_cli_does_not_require_mcp_or_site_packages(self):
+        result = subprocess.run([sys.executable, "-S", str(ROOT / "scripts/catalog.py"), "search", "POTNODE", "--limit", "1"],
+                                capture_output=True, encoding="utf-8")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout))
     def test_unknown_language(self):
         with self.assertRaises(ValueError):
             catalog.search(fixture(), "", language="xx")
@@ -157,6 +162,13 @@ class DistributionTests(unittest.TestCase):
         report = validate_kit.validate()
         self.assertTrue(report["ok"], report)
         self.assertEqual(len(report["skills"]), 5)
+    def test_local_virtual_environment_is_not_a_distributed_asset(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); (root / ".venv").mkdir(); (root / "docs").mkdir()
+            (root / ".venv/invalid.json").write_text("not json", encoding="utf-8")
+            (root / ".venv/native.pyd").write_bytes(b"local dependency")
+            (root / "docs/keep.md").write_text("public", encoding="utf-8")
+            self.assertEqual([p.relative_to(root).as_posix() for p in validate_kit.public_files(root)], ["docs/keep.md"])
     def test_strict_json_rejects_duplicates_and_nonfinite(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "invalid.json"
@@ -171,8 +183,7 @@ class DistributionTests(unittest.TestCase):
                 if path.is_file():
                     text = path.read_text(encoding="utf-8")
                     self.assertFalse(any(value in text for value in forbidden), str(path))
-        self.assertFalse(any(ROOT.rglob("*.dxf")))
-        self.assertFalse(any(ROOT.rglob("*.pyd")))
+        self.assertFalse(any(path.suffix.lower() in {".dxf", ".pyd"} for path in validate_kit.public_files(ROOT)))
 
 if __name__ == "__main__":
     unittest.main()
