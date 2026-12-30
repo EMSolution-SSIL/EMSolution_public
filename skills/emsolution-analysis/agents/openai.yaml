@@ -1,0 +1,4 @@
+interface:
+  display_name: "emsolution-analysis"
+  short_description: "既存モデルの解析条件・実行手順・保存物を根拠付きで整理する"
+  default_prompt: "Use $emsolution-analysis to help with my EMSolution task and cite the relevant public documentation."

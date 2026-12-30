@@ -1,0 +1,36 @@
+# このskillで参照する公開Docs
+
+docs/catalog.jsonから生成した索引の部分集合。MCPがなければ通常のWeb読取りで参照する。
+Nextのページは参考資料として明示し、対象製品の対応を別途確認する。
+英語版は同じ文書の公開enルートを使用する。本文を取得していない場合は未取得と報告する。
+
+- **2026.09** [III 入力設定](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/input.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/input.html)
+- **next** [入力設定](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/input.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/input.html)
+- **2026.09** [0. リリース番号](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/0_Release_Number.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/0_Release_Number.html)
+- **next** [0. リリース番号](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/0_Release_Number.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/0_Release_Number.html)
+- **2026.09** [16. 要素特性](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/16_Material_Properties.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/16_Material_Properties.html)
+- **next** [16. 要素特性](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/16_Material_Properties.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/16_Material_Properties.html)
+- **2026.09** [18. 時間変化関数](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/18_Time_Function.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/18_Time_Function.html)
+- **next** [18. 時間変化関数](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/18_Time_Function.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/18_Time_Function.html)
+- **2026.09** [17.11 節点電位ソース](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_11_POTNODE.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/17_11_POTNODE.html)
+- **next** [17.11 節点電位ソース](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/17_11_POTNODE.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/17_11_POTNODE.html)
+- **2026.09** [励磁源の独立したJSON設定例](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/sample_json/field_source_examples.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/sample_json/field_source_examples.html)
+- **next** [励磁源の独立したJSON設定例](https://emsolution-ssil.github.io/EMSolutionDocs/next/sample_json/field_source_examples.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/sample_json/field_source_examples.html)
+- **2026.09** [B-Hカーブ等の独立したJSON設定例](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/sample_json/bh_curve_examples.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/sample_json/bh_curve_examples.html)
+- **next** [B-Hカーブ等の独立したJSON設定例](https://emsolution-ssil.github.io/EMSolutionDocs/next/sample_json/bh_curve_examples.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/sample_json/bh_curve_examples.html)
+- **next** [JSON入力の組み立てと編集](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/usage/execution/json_input.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/usage/execution/json_input.html)

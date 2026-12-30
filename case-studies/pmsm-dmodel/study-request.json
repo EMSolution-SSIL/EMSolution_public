@@ -1,0 +1,28 @@
+{
+  "kind": "pmsm-study-request",
+  "schema_version": 1,
+  "case_id": "pmsm-dmodel",
+  "purpose": [
+    "no-load-back-emf",
+    "loaded-torque-planning"
+  ],
+  "machine": {
+    "poles": 4,
+    "slots": 24,
+    "phases": 3,
+    "stack_length_mm": 60
+  },
+  "conditions": {
+    "rotor_speed_rpm": 1500,
+    "samples_per_electrical_cycle": 120,
+    "phase_current_rms_a": [
+      0,
+      3
+    ],
+    "waveform": "sinusoidal",
+    "phase_advance_reference": "must-be-confirmed-from-baseline"
+  },
+  "model_input": null,
+  "mesh_files": [],
+  "note": "Planning data only. Do not pass this file to EMSolution or eMotorSolution as solver input."
+}

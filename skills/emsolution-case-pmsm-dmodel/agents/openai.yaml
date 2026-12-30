@@ -1,0 +1,4 @@
+interface:
+  display_name: "emsolution-case-pmsm-dmodel"
+  short_description: "4極24スロットPMSM Dモデルの設定と再現準備を進める"
+  default_prompt: "Use $emsolution-case-pmsm-dmodel to help with my EMSolution task and cite the relevant public documentation."

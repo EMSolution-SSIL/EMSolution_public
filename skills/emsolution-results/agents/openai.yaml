@@ -1,0 +1,4 @@
+interface:
+  display_name: "emsolution-results"
+  short_description: "保存結果の定義・単位・評価窓・換算と未検証範囲を確認する"
+  default_prompt: "Use $emsolution-results to help with my EMSolution task and cite the relevant public documentation."
