@@ -1,0 +1,4 @@
+interface:
+  display_name: "emsolution-input-check"
+  short_description: "元データを保持しEMSolution入力の条件と未確認事項を調べる"
+  default_prompt: "Use $emsolution-input-check to help with my EMSolution task and cite the relevant public documentation."

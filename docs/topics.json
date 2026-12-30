@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "path_contains": [
+        "handbook/inputcontrol/"
+      ],
+      "category": "input",
+      "aliases": [
+        "入力",
+        "JSON",
+        "テキスト",
+        "設定"
+      ]
+    },
+    {
+      "path_contains": [
+        "handbook/inputcontrol/16_",
+        "20_bh_curve",
+        "21_tempdepend",
+        "usage/materials/"
+      ],
+      "category": "materials",
+      "devices": [
+        "pmsm",
+        "transformer",
+        "induction-motor"
+      ],
+      "aliases": [
+        "材料",
+        "B-H",
+        "BH",
+        "透磁率",
+        "導電率",
+        "磁石",
+        "永久磁石",
+        "material",
+        "PMSM",
+        "変圧器",
+        "モータ"
+      ]
+    },
+    {
+      "path_contains": [
+        "17_",
+        "sources_circuits/"
+      ],
+      "category": "sources-circuits",
+      "devices": [
+        "pmsm",
+        "transformer",
+        "induction-motor"
+      ],
+      "aliases": [
+        "電源",
+        "巻線",
+        "回路",
+        "励磁",
+        "current",
+        "RMS",
+        "実効値",
+        "振幅",
+        "PMSM",
+        "変圧器",
+        "電流"
+      ]
+    },
+    {
+      "path_contains": [
+        "17_11_potnode"
+      ],
+      "category": "sources-circuits",
+      "aliases": [
+        "POTNODE",
+        "SMAT_ID",
+        "節点電位"
+      ]
+    },
+    {
+      "path_contains": [
+        "13_boundary",
+        "14_periodic",
+        "mesh_boundaries/",
+        "handbook/mesh_files"
+      ],
+      "category": "mesh-boundaries",
+      "devices": [
+        "pmsm",
+        "induction-motor"
+      ],
+      "aliases": [
+        "周期",
+        "境界",
+        "メッシュ",
+        "CYCLIC",
+        "boundary",
+        "periodic"
+      ]
+    },
+    {
+      "path_contains": [
+        "18_time",
+        "8_calculation",
+        "8_2_calculation",
+        "usage/execution/time"
+      ],
+      "category": "time",
+      "aliases": [
+        "時間関数",
+        "時間刻み",
+        "周期",
+        "周波数",
+        "OPTION",
+        "AMPLITUDE",
+        "PHASE",
+        "frequency"
+      ]
+    },
+    {
+      "path_contains": [
+        "19_motoin",
+        "motion_devices/"
+      ],
+      "category": "motion-devices",
+      "devices": [
+        "pmsm",
+        "induction-motor"
+      ],
+      "aliases": [
+        "運動",
+        "回転",
+        "機械角",
+        "電気角",
+        "motion"
+      ]
+    },
+    {
+      "path_contains": [
+        "induction_motors"
+      ],
+      "category": "motion-devices",
+      "devices": [
+        "induction-motor"
+      ],
+      "aliases": [
+        "誘導機",
+        "誘導電動機",
+        "すべり",
+        "slip"
+      ]
+    },
+    {
+      "path_contains": [
+        "output",
+        "postprocessing/"
+      ],
+      "category": "results",
+      "aliases": [
+        "出力",
+        "結果",
+        "保存",
+        "output.json",
+        "ポスト"
+      ]
+    },
+    {
+      "path_contains": [
+        "postprocessing/frequency"
+      ],
+      "category": "results",
+      "aliases": [
+        "FFT",
+        "スペクトル",
+        "基波",
+        "実効値",
+        "RMS"
+      ]
+    },
+    {
+      "path_contains": [
+        "postprocessing/force"
+      ],
+      "category": "results",
+      "devices": [
+        "pmsm"
+      ],
+      "aliases": [
+        "力",
+        "トルク",
+        "torque"
+      ]
+    },
+    {
+      "path_contains": [
+        "api/",
+        "sample_scripts/",
+        "runpython",
+        "parameter_servey"
+      ],
+      "category": "python-api",
+      "devices": [
+        "pmsm"
+      ],
+      "aliases": [
+        "pyemsol",
+        "Python",
+        "API",
+        "initialize",
+        "run",
+        "solve",
+        "サーベイ"
+      ]
+    },
+    {
+      "path_contains": [
+        "install/",
+        "handbook/run/",
+        "5_convergence",
+        "1_execution",
+        "2_analysis_type",
+        "usage/execution/"
+      ],
+      "category": "execution",
+      "aliases": [
+        "実行",
+        "収束",
+        "解析方式",
+        "STATIC",
+        "AC",
+        "TRANSIENT"
+      ]
+    },
+    {
+      "path_contains": [
+        "sample_json/"
+      ],
+      "category": "json-examples",
+      "aliases": [
+        "JSON",
+        "入力例",
+        "抜粋",
+        "断片"
+      ]
+    },
+    {
+      "path_contains": [
+        "bh_curve_examples"
+      ],
+      "category": "json-examples",
+      "aliases": [
+        "B-H",
+        "材料",
+        "温度依存"
+      ]
+    },
+    {
+      "path_contains": [
+        "field_source_examples"
+      ],
+      "category": "json-examples",
+      "aliases": [
+        "POTNODE",
+        "NETWORK",
+        "励磁源",
+        "既存入力",
+        "行列"
+      ]
+    },
+    {
+      "path_contains": [
+        "region_factor"
+      ],
+      "category": "sources-circuits",
+      "devices": [
+        "pmsm",
+        "transformer"
+      ],
+      "aliases": [
+        "REGION_FACTOR",
+        "全機",
+        "セクター",
+        "直列",
+        "並列",
+        "換算"
+      ]
+    },
+    {
+      "path_contains": [
+        "input-control-file-editor"
+      ],
+      "category": "public-editor-page",
+      "aliases": [
+        "editor",
+        "エディタ"
+      ]
+    },
+    {
+      "path_contains": [
+        "license"
+      ],
+      "category": "installation",
+      "aliases": [
+        "インストール"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "emsolution-docs"
+  short_description: "版・機器・入力キーからEMSolutionの公開仕様と根拠を探す"
+  default_prompt: "Use $emsolution-docs to help with my EMSolution task and cite the relevant public documentation."

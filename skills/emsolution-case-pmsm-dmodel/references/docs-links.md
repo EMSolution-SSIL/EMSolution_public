@@ -1,0 +1,38 @@
+# このskillで参照する公開Docs
+
+docs/catalog.jsonから生成した索引の部分集合。MCPがなければ通常のWeb読取りで参照する。
+Nextのページは参考資料として明示し、対象製品の対応を別途確認する。
+英語版は同じ文書の公開enルートを使用する。本文を取得していない場合は未取得と報告する。
+
+- **2026.09** [使用例](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/api/examples.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/api/examples.html)
+- **next** [使用例](https://emsolution-ssil.github.io/EMSolutionDocs/next/api/examples.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/api/examples.html)
+- **2026.09** [pyemsol API リファレンス](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/api/reference.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/api/reference.html)
+- **next** [pyemsol API リファレンス](https://emsolution-ssil.github.io/EMSolutionDocs/next/api/reference.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/api/reference.html)
+- **2026.09** [14. 周期境界条件](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/14_Periodic_Boundary_Conditions.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/14_Periodic_Boundary_Conditions.html)
+- **next** [14. 周期境界条件](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/14_Periodic_Boundary_Conditions.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/14_Periodic_Boundary_Conditions.html)
+- **2026.09** [17.7 磁化ベクトルソース](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_7_MAGNET.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/17_7_MAGNET.html)
+- **next** [17.7 磁化ベクトルソース](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/17_7_MAGNET.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/17_7_MAGNET.html)
+- **2026.09** [17.9 電源と結線（NETWORK）](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/17_9_NETWORK.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/17_9_NETWORK.html)
+- **next** [17.9 電源と結線（NETWORK）](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/17_9_NETWORK.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/17_9_NETWORK.html)
+- **2026.09** [18. 時間変化関数](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/18_Time_Function.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/18_Time_Function.html)
+- **next** [18. 時間変化関数](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/18_Time_Function.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/18_Time_Function.html)
+- **2026.09** [19. 運動の定義](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/handbook/inputControl/19_Motoin.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/2026.09/en/handbook/inputControl/19_Motoin.html)
+- **next** [19. 運動の定義](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/inputControl/19_Motoin.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/inputControl/19_Motoin.html)
+- **next** [部分モデルと直列・並列回路の換算](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/usage/sources_circuits/region_factor.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/usage/sources_circuits/region_factor.html)
+- **next** [過渡結果の周波数分解とスペクトル出力](https://emsolution-ssil.github.io/EMSolutionDocs/next/handbook/usage/postprocessing/frequency.html)
+  [English](https://emsolution-ssil.github.io/EMSolutionDocs/next/en/handbook/usage/postprocessing/frequency.html)

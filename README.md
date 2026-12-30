@@ -1,9 +1,41 @@
 # EMSolution Public Support Kit
 
-Public support materials for EMSolution / pyemsol, managed independently from the proprietary product source.
+EMSolution / pyemsolを使うための公開支援資材です。製品ソースとは独立して、Agent Skills、公開Docsの分類索引、機器別ガイドとケーススタディを管理します。
 
-The initial general skills, public-Docs catalog and PMSM case-study preparation are submitted through the repository pull requests.
+初期版には汎用4 skillとPMSM Dモデル用1 skillがあります。MCPサーバー・ソルバー・製品バイナリは含みません。製品未導入でも公開Docsの検索とケースの準備を利用できます。
 
-[Review the initial support materials](https://github.com/EMSolution-SSIL/EMSolution_public/pulls)
+| 入口 | 用途 |
+| --- | --- |
+| [公開Docs分類リンク集](docs/topic-map.md) | 版・分類から仕様や設定ガイドを探す |
+| [セットアップ](docs/setup.md) | skillの導入、検索、検証 |
+| [対応範囲](docs/compatibility.md) | 文書版、静的確認、実行確認の区別 |
+| [初期版の検証](docs/validation.md) | helper・skill・公開リンクの確認と未実施範囲 |
+| [PMSMガイド](guides/devices/pmsm.md) | 巻線・電流・磁化・運動・結果評価の確認 |
+| [Dモデルcase](case-studies/pmsm-dmodel/README.md) | 公開資料に基づく設定・再現準備 |
 
-The product binaries, private documentation source, editor source and external CAD are not included. See LICENSE.md and NOTICE.md for the support-material terms.
+## Skills
+
+| Skill | 使う場面 |
+| --- | --- |
+| [emsolution-docs](skills/emsolution-docs/SKILL.md) | 公開Docsの版・言語・該当ページを調べる |
+| [emsolution-input-check](skills/emsolution-input-check/SKILL.md) | 入力の単位・キー・参照・既存データ保持を確認する |
+| [emsolution-analysis](skills/emsolution-analysis/SKILL.md) | 既存モデルの解析計画と導入済み製品の利用手順を作る |
+| [emsolution-results](skills/emsolution-results/SKILL.md) | 保存結果の単位・評価窓・換算・未確認範囲を確認する |
+| [emsolution-case-pmsm-dmodel](skills/emsolution-case-pmsm-dmodel/SKILL.md) | 4極24スロットDモデルを明示した作業を進める |
+
+~~~powershell
+python scripts/catalog.py search "永久磁石" --version 2026.09 --lang ja
+python scripts/catalog.py search "誘導機" --version next --lang ja
+python scripts/install_skills.py emsolution-docs emsolution-case-pmsm-dmodel --destination C:/work/my-skills --dry-run
+python scripts/pmsm_preflight.py
+~~~
+
+最後のコマンドは計画上の単位・周期を確認し、未確認項目があるため終了コード2を返します。製品の入力受理や実解析を行った結果ではありません。
+
+## 公開資料の扱い
+
+索引は既に公開されたDocsサイトのページ名・URL・分類だけを収録します。非公開リポジトリの原稿、editorのソース、製品コード、顧客データは含めません。公開Docsのリポジトリにアクセスする必要はありません。
+
+DモデルのCADは同梱していません。提供元から別途取得し、[出典と利用上の区別](NOTICE.md)を確認してください。eMotorSolutionの公開結果は参照元の結果であり、本キットで再計算したものではありません。
+
+[ライセンス](LICENSE.md)はSSILの公開支援資料向け条件です。製品と外部データにはそれぞれの条件が適用されます。

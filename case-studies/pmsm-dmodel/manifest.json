@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "case_id": "pmsm-dmodel",
+  "verification": {
+    "workflow_prepared": true,
+    "unit_preflight_checked": true,
+    "reader_accepted": false,
+    "solver_executed": false,
+    "physical_reference_compared": false
+  },
+  "baseline_input": null,
+  "mesh_files": [],
+  "cad_redistributed": false,
+  "reference_results_redistributed": false,
+  "sources": [
+    {
+      "kind": "original-data-provider",
+      "url": "http://www2.iee.or.jp/~drm/PublicUseMotors/actualMotors/PMSM/Dmodel/detail.html"
+    },
+    {
+      "kind": "public-setup",
+      "url": "https://github.com/EMSolution-SSIL/eMotorSolution_public/blob/1bb53ea1b4c6821a39b03ac2e11cdbb27c772920/SETUP_D.md"
+    },
+    {
+      "kind": "reference-conditions-and-results-not-reproduced-here",
+      "url": "https://github.com/EMSolution-SSIL/eMotorSolution_public/blob/1bb53ea1b4c6821a39b03ac2e11cdbb27c772920/docs/dmodel/README.md"
+    }
+  ],
+  "next_checks": [
+    "Obtain user-provided baseline input and mesh",
+    "Confirm units, winding, material, phase and model scaling",
+    "Record installed solver identity and input acceptance",
+    "Run only when requested and compare results under matched conditions"
+  ]
+}
