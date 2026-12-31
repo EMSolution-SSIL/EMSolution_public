@@ -8,9 +8,9 @@ license: "See references/licensing/LICENSE.md"
 
 1. [最小ケース](references/case-brief.md)を使い、既存input/mesh、製品ビルド、位置の基準・空隙・電流・評価対象を確認する。可動子を固定した静磁界を、運動応答の確認へ置き換えない。
 2. 必要な[材料・励磁](references/solenoid-actuator-guide.md#material-excitation)、[力の評価法](references/solenoid-actuator-guide.md#force-method)、[空気層・境界](references/solenoid-actuator-guide.md#air-boundary)、[座標と符号](references/solenoid-actuator-guide.md#force-results)を読む。
-3. 磁性体の可動子の力と巻線のJ×Bを区別する。11章のFORCE_NODALは積算結果のオブジェクト、10.3章は分布保存の整数で、同じ値を転用しない。可動子の対象物性/領域と空気層を照合し、全装置のtotalを吸引力にしない。
+3. 磁性体の可動子の力と巻線のJ×Bを区別する。11章のFORCE_NODALは積算結果のオブジェクト、10.3章は分布保存の整数で、同じ値を転用しない。可動子の対象物性/領域、周囲空気層、表面節点がトータル領域に入ることを照合し、全装置のtotalを吸引力にしない。
 4. [計画テンプレート](assets/study-request.json)はsolver inputではない。位置・材料・電流・ID・評価軸が未提供ならnullで保持する。規格化CURRENTと電源電流、対称処理と全体換算を二重計上しない。
-5. 取得した資料・設定候補・[未確定項目](references/case-brief.md#unresolved)を残す。reader受理、実解析・収束、物理比較は文書取得と分けて報告する。[manifest](assets/manifest.json)をログなしに検証済みへ変更しない。
+5. [実モデルとの照合欄](references/case-brief.md#settings-checklist)に材料/B-H、励磁の参照IDと規格化、力の対象、境界の採用条件を残す。資料取得済みとモデル照合済みを分け、未確定欄を推測で完了にしない。reader受理、実解析・収束、物理比較も別に報告し、[manifest](assets/manifest.json)をログなしに検証済みへ変更しない。[未確定項目](references/case-brief.md#unresolved)を再開条件とする。
 
 ## MCPで必要な仕様を読む
 
